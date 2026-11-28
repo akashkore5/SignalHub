@@ -4,6 +4,7 @@ import com.khetisetu.event.agnexus.llm.LLMMessage;
 import com.khetisetu.event.agnexus.memory.ConversationMemoryService;
 import com.khetisetu.event.agnexus.rag.KnowledgeDocument;
 import com.khetisetu.event.agnexus.rag.RAGService;
+import com.khetisetu.event.agnexus.registry.AgentRegistryService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +30,7 @@ public class AgentGraphEngine {
     private final Map<String, AgentNode> nodes = new HashMap<>();
     private final ConversationMemoryService memoryService;
     private final RAGService ragService;
+    private final AgentRegistryService registryService;
 
     @Value("${agent.max-iterations:10}")
     private int maxIterations;
@@ -38,12 +40,14 @@ public class AgentGraphEngine {
 
     public AgentGraphEngine(List<AgentNode> agentNodes,
                             ConversationMemoryService memoryService,
-                            RAGService ragService) {
+                            RAGService ragService,
+                            AgentRegistryService registryService) {
         for (AgentNode node : agentNodes) {
             nodes.put(node.getName(), node);
         }
         this.memoryService = memoryService;
         this.ragService = ragService;
+        this.registryService = registryService;
         log.info("AgentGraphEngine initialized with {} nodes: {}", nodes.size(), nodes.keySet());
     }
 
@@ -88,6 +92,20 @@ public class AgentGraphEngine {
                 break;
             }
 
+            // Admin-disabled agents never execute — route around them instead of failing the
+            // chat outright. RouterAgent/GeneralChatAgent can't be disabled (see
+            // AgentRegistryService.PROTECTED_AGENTS) so this fallback always has somewhere to go.
+            if (!registryService.isEnabled(currentNodeName)) {
+                log.warn("Agent {} is disabled in the admin registry — routing to GeneralChatAgent", currentNodeName);
+                context.addTraceStep(currentNodeName, "DISABLED",
+                        "Admin-disabled — routed to GeneralChatAgent", 0);
+                if ("GeneralChatAgent".equals(currentNodeName) || !nodes.containsKey("GeneralChatAgent")) {
+                    break; // nothing sane left to fall back to
+                }
+                currentNodeName = "GeneralChatAgent";
+                continue;
+            }
+
             log.info("Executing agent node: {} (iteration {})", currentNodeName, context.getIterationCount());
             context.setCurrentState(GraphState.PROCESSING);
 
@@ -100,6 +118,9 @@ public class AgentGraphEngine {
 
                 lastResponse.setAgentName(currentNodeName);
                 lastResponse.setExecutionTimeMs(nodeDuration);
+                registryService.recordInvocation(currentNodeName, true, nodeDuration,
+                        lastResponse.getTokensUsed(), lastResponse.getProvider(),
+                        context.getConversationId(), null);
 
                 context.addTraceStep(currentNodeName, "EXECUTED",
                         lastResponse.getNextNode() != null ? "→ " + lastResponse.getNextNode() : "TERMINAL",
@@ -124,6 +145,8 @@ public class AgentGraphEngine {
                 log.error("Error executing agent node: {}", currentNodeName, e);
                 context.setCurrentState(GraphState.ERROR);
                 context.addTraceStep(currentNodeName, "ERROR", e.getMessage(), nodeDuration);
+                registryService.recordInvocation(currentNodeName, false, nodeDuration, 0, null,
+                        context.getConversationId(), e.getMessage());
 
                 // Try fallback to GeneralChatAgent
                 if (!"GeneralChatAgent".equals(currentNodeName) && nodes.containsKey("GeneralChatAgent")) {
