@@ -36,6 +36,18 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
+        // A browser's CORS preflight never carries the app's custom X-API-Key header (that's
+        // the whole point of Access-Control-Request-Headers: it only announces what the real
+        // request will send) - rejecting OPTIONS here with 401 short-circuits the request
+        // before it ever reaches Spring MVC's CORS handling, so every browser-based caller sees
+        // a CORS failure on every single admin endpoint regardless of how correct its API key
+        // is. Preflight carries no credentials and triggers no state change, so it's safe to
+        // always let through; CorsConfig still decides whether the browser accepts the result.
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String requestPath = request.getRequestURI();
 
         boolean isV1 = requestPath.startsWith("/api/v1/");
