@@ -46,9 +46,12 @@ public class LogAnalysisAgent implements AgentNode {
         List<LLMMessage> messages = new ArrayList<>();
         messages.add(LLMMessage.system(
                 "You are a senior Java engineer. Analyze these microservice logs and suggest the root cause and a specific fix."));
+        if (context.getSystemPromptOverride() != null && !context.getSystemPromptOverride().isBlank()) {
+            messages.add(LLMMessage.system("Additional admin instructions: " + context.getSystemPromptOverride()));
+        }
         messages.add(LLMMessage.user("Analyze these logs:\n" + logData));
 
-        LLMResponse response = llmRouter.chat(messages);
+        LLMResponse response = llmRouter.chat(messages, context.getPreferredProvider());
         long duration = System.currentTimeMillis() - startTime;
 
         return AgentResponse.builder()

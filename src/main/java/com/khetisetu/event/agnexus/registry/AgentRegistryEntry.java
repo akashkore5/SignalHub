@@ -44,13 +44,42 @@ public class AgentRegistryEntry {
     @Builder.Default
     private boolean enabled = true;
 
-    /** Informational only today — not yet wired to the LLM provider router per-agent. */
+    /**
+     * When set and the provider has available keys, LLMProviderRouter is called with this
+     * provider explicitly (AgentGraphEngine reads this into AgentContext.preferredProvider
+     * before every invocation) — falls back to normal failover if the preferred provider has
+     * no keys or errors.
+     */
     private String preferredProvider;
-    private String preferredModel;
+    private String preferredModel; // informational only — providers don't yet take a model param
+
+    /**
+     * For a built-in agent: extra instructions appended after its own hardcoded prompt (never
+     * replaces it, so the agent's required template variables keep working). For a custom
+     * (builtIn=false) agent: this IS its entire system prompt — required at creation time.
+     */
+    private String systemPromptOverride;
+
+    /**
+     * Simple linear workflow chaining: after this agent produces a non-terminal response, route
+     * unconditionally to this agent next instead of back through RouterAgent. Null means normal
+     * behavior (agent's own nextNode decision, or terminal). Intended for custom agents that
+     * need a fixed two-step pipeline (e.g. "always hand off to AdvisoryAgent afterward").
+     */
+    private String nextAgent;
+
+    /**
+     * Alert thresholds, checked by AlertCheckService on a schedule against this agent's recent
+     * activity window. Null disables that particular alert (0 would fire on the very first
+     * error/slow call, which isn't useful). Sane defaults are set at seed time, not here, so an
+     * explicit "turn this off" (null) is distinguishable from "not configured yet".
+     */
+    private Double alertErrorRateThreshold; // e.g. 0.3 = alert once recent error rate exceeds 30%
+    private Long alertLatencyMsThreshold;   // e.g. 8000 = alert once recent avg latency exceeds 8s
 
     @Indexed
     @Builder.Default
-    private boolean builtIn = true; // false for custom agents created via the admin UI (future use)
+    private boolean builtIn = true; // false for custom agents created via the admin UI
 
     @Builder.Default
     private Instant createdAt = Instant.now();

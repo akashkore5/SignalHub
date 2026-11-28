@@ -6,10 +6,12 @@ import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication(exclude = { DataSourceAutoConfiguration.class })
 @EnableAsync
+@EnableScheduling
 @EnableCaching
 @RestController
 public class NotificationEventServiceApplication {

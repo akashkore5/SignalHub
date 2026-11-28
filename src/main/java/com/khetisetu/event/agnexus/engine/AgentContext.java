@@ -37,6 +37,22 @@ public class AgentContext {
     private List<KnowledgeDocument> ragDocuments = new ArrayList<>();
     private String augmentedContext;
 
+    /**
+     * Set by AgentGraphEngine from the agent registry right before invoking the current node —
+     * non-null only when an admin has set a preferredProvider for this specific agent. Agents
+     * that call the LLM pass this through to LLMProviderRouter.chat(messages, preferredProvider)
+     * so the admin-configured preference actually takes effect, instead of only being a label.
+     */
+    private String preferredProvider;
+
+    /**
+     * Set by AgentGraphEngine from the agent registry right before invoking the current node —
+     * for a custom (non-built-in) agent, this is its entire system prompt; for a built-in agent
+     * with an override set, these are ADDITIONAL instructions appended after its own hardcoded
+     * prompt (never a replacement — built-in agents keep their template variables working).
+     */
+    private String systemPromptOverride;
+
     // === Execution State ===
     @Builder.Default
     private GraphState currentState = GraphState.ROUTING;

@@ -38,7 +38,7 @@ class AgentRegistryServiceTest {
         AgentRegistryEntry router = AgentRegistryEntry.builder().id("RouterAgent").enabled(true).build();
         when(registryRepository.findById("RouterAgent")).thenReturn(Optional.of(router));
 
-        UpdateAgentRequest disable = new UpdateAgentRequest(false, null, null, null, null, null);
+        UpdateAgentRequest disable = new UpdateAgentRequest(false, null, null, null, null, null, null, null, null, null);
 
         assertThrows(IllegalArgumentException.class, () -> service.updateAgent("RouterAgent", disable));
     }
@@ -66,7 +66,7 @@ class AgentRegistryServiceTest {
         when(registryRepository.findById("MarketAgent")).thenReturn(Optional.of(market));
         when(registryRepository.save(market)).thenReturn(market);
 
-        service.updateAgent("MarketAgent", new UpdateAgentRequest(false, null, null, null, null, null));
+        service.updateAgent("MarketAgent", new UpdateAgentRequest(false, null, null, null, null, null, null, null, null, null));
 
         assertFalse(market.isEnabled());
     }
@@ -92,5 +92,45 @@ class AgentRegistryServiceTest {
         assertEquals(2, overviews.size());
         assertTrue(overviews.stream().filter(o -> o.getName().equals("MarketAgent")).findFirst().get().isLive());
         assertFalse(overviews.stream().filter(o -> o.getName().equals("RetiredAgent")).findFirst().get().isLive());
+    }
+
+    @Test
+    void createCustomAgentRejectsInvalidName() {
+        var req = new CreateAgentRequest("1BadName", "x", "x", "Custom", "prompt", null, null, null);
+        assertThrows(IllegalArgumentException.class, () -> service.createCustomAgent(req));
+    }
+
+    @Test
+    void createCustomAgentRejectsMissingPrompt() {
+        var req = new CreateAgentRequest("WeatherBot", "x", "x", "Custom", null, null, null, null);
+        assertThrows(IllegalArgumentException.class, () -> service.createCustomAgent(req));
+    }
+
+    @Test
+    void createCustomAgentRejectsDuplicateName() {
+        when(registryRepository.existsById("WeatherBot")).thenReturn(true);
+        var req = new CreateAgentRequest("WeatherBot", "x", "x", "Custom", "prompt", null, null, null);
+        assertThrows(IllegalArgumentException.class, () -> service.createCustomAgent(req));
+    }
+
+    @Test
+    void createCustomAgentSucceedsWithValidInput() {
+        when(registryRepository.existsById("WeatherBot")).thenReturn(false);
+        when(registryRepository.save(org.mockito.ArgumentMatchers.any())).thenAnswer(inv -> inv.getArgument(0));
+
+        var req = new CreateAgentRequest("WeatherBot", "Weather Bot", "desc", "Custom", "You are a weather bot.", null, null, null);
+        AgentRegistryEntry saved = service.createCustomAgent(req);
+
+        assertEquals("WeatherBot", saved.getId());
+        assertFalse(saved.isBuiltIn());
+        assertTrue(saved.isEnabled());
+    }
+
+    @Test
+    void deleteCustomAgentRefusesBuiltInAgent() {
+        when(registryRepository.findById("MarketAgent"))
+                .thenReturn(Optional.of(AgentRegistryEntry.builder().id("MarketAgent").builtIn(true).build()));
+
+        assertThrows(IllegalArgumentException.class, () -> service.deleteCustomAgent("MarketAgent"));
     }
 }

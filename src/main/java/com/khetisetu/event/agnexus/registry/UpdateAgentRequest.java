@@ -7,5 +7,9 @@ public record UpdateAgentRequest(
         String description,
         String category,
         String preferredProvider,
-        String preferredModel
+        String preferredModel,
+        String systemPromptOverride,
+        String nextAgent,
+        Double alertErrorRateThreshold,
+        Long alertLatencyMsThreshold
 ) {}

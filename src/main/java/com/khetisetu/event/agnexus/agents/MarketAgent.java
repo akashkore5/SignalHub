@@ -57,7 +57,7 @@ public class MarketAgent implements AgentNode {
 
         messages.add(LLMMessage.user(context.getUserQuery()));
 
-        LLMResponse response = llmRouter.chat(messages);
+        LLMResponse response = llmRouter.chat(messages, context.getPreferredProvider());
         long duration = System.currentTimeMillis() - startTime;
 
         String analysis = response.isSuccess() ? response.getContent() :
@@ -96,6 +96,10 @@ public class MarketAgent implements AgentNode {
         prompt.append("3. Give a clear 'Sell Now' or 'Wait' recommendation based on whether the current modal price is above or below the 30-day average.\n");
         prompt.append("4. Mention the best mandi identified in the latest records.\n");
         prompt.append("5. Use markdown formatting with clear tables for price comparisons.\n");
+
+        if (context.getSystemPromptOverride() != null && !context.getSystemPromptOverride().isBlank()) {
+            prompt.append("\n**Additional admin instructions:** ").append(context.getSystemPromptOverride()).append("\n");
+        }
 
         return prompt.toString();
     }

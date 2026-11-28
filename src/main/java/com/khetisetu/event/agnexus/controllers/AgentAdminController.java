@@ -3,13 +3,16 @@ package com.khetisetu.event.agnexus.controllers;
 import com.khetisetu.event.agnexus.engine.AgentGraphEngine;
 import com.khetisetu.event.agnexus.registry.AgentInvocation;
 import com.khetisetu.event.agnexus.registry.AgentOverview;
+import com.khetisetu.event.agnexus.registry.AgentRegistryEntry;
 import com.khetisetu.event.agnexus.registry.AgentRegistryService;
+import com.khetisetu.event.agnexus.registry.CreateAgentRequest;
 import com.khetisetu.event.agnexus.registry.UpdateAgentRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Admin management API for the agent registry — status, enable/disable, config, and recent
@@ -56,5 +59,29 @@ public class AgentAdminController {
             @RequestParam(required = false) String agent,
             @RequestParam(defaultValue = "50") int limit) {
         return ResponseEntity.ok(registryService.recentActivity(agent, limit));
+    }
+
+    /** Create a brand-new custom agent — no code, no deploy. See CreateAgentRequest. */
+    @PostMapping("/agents")
+    public ResponseEntity<?> createAgent(@RequestBody CreateAgentRequest request) {
+        try {
+            AgentRegistryEntry created = registryService.createCustomAgent(request);
+            AgentOverview overview = registryService.getAgent(created.getId(), engine.getRegisteredAgents())
+                    .orElseThrow(() -> new IllegalStateException("Just-created agent vanished: " + created.getId()));
+            return ResponseEntity.ok(overview);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    /** Only custom agents can be deleted outright — built-in ones can only be disabled. */
+    @DeleteMapping("/agents/{name}")
+    public ResponseEntity<?> deleteAgent(@PathVariable String name) {
+        try {
+            registryService.deleteCustomAgent(name);
+            return ResponseEntity.noContent().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
     }
 }

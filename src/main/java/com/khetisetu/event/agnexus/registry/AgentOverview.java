@@ -24,6 +24,10 @@ public class AgentOverview {
     private boolean builtIn;
     private String preferredProvider;
     private String preferredModel;
+    private String systemPromptOverride;
+    private String nextAgent;
+    private Double alertErrorRateThreshold;
+    private Long alertLatencyMsThreshold;
 
     private long totalCalls;
     private long totalErrors;

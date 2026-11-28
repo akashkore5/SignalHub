@@ -57,6 +57,8 @@ public class AgentRegistryService {
                 .category(category)
                 .enabled(true)
                 .builtIn(true)
+                .alertErrorRateThreshold(0.3)
+                .alertLatencyMsThreshold(10_000L)
                 .build());
         log.info("Seeded agent registry entry for {}", name);
     }
@@ -136,8 +138,73 @@ public class AgentRegistryService {
         if (request.category() != null) entry.setCategory(request.category());
         if (request.preferredProvider() != null) entry.setPreferredProvider(request.preferredProvider());
         if (request.preferredModel() != null) entry.setPreferredModel(request.preferredModel());
+        if (request.systemPromptOverride() != null) entry.setSystemPromptOverride(request.systemPromptOverride());
+        if (request.nextAgent() != null) entry.setNextAgent(request.nextAgent().isBlank() ? null : request.nextAgent());
+        if (request.alertErrorRateThreshold() != null) entry.setAlertErrorRateThreshold(request.alertErrorRateThreshold());
+        if (request.alertLatencyMsThreshold() != null) entry.setAlertLatencyMsThreshold(request.alertLatencyMsThreshold());
         entry.setUpdatedAt(Instant.now());
         return registryRepository.save(entry);
+    }
+
+    /**
+     * Creates a brand-new custom agent — no Java code, no deploy. It becomes immediately
+     * reachable: RouterAgent's candidate list is built dynamically from enabled registry
+     * entries (see RouterAgent#buildAvailableAgentsSection), so as soon as this is enabled the
+     * router can start routing matching queries to it. Executed generically by
+     * CustomAgentNode using its systemPromptOverride as the full prompt.
+     */
+    public AgentRegistryEntry createCustomAgent(CreateAgentRequest request) {
+        String name = request.name();
+        if (name == null || !name.matches("[A-Za-z][A-Za-z0-9]{2,40}")) {
+            throw new IllegalArgumentException(
+                    "Agent name must be 3-41 alphanumeric characters, starting with a letter");
+        }
+        if (registryRepository.existsById(name)) {
+            throw new IllegalArgumentException("An agent named '" + name + "' already exists");
+        }
+        if (request.systemPrompt() == null || request.systemPrompt().isBlank()) {
+            throw new IllegalArgumentException("systemPrompt is required for a custom agent");
+        }
+        AgentRegistryEntry entry = AgentRegistryEntry.builder()
+                .id(name)
+                .displayName(request.displayName() != null ? request.displayName() : name)
+                .description(request.description())
+                .category(request.category() != null ? request.category() : "Custom")
+                .enabled(true)
+                .builtIn(false)
+                .preferredProvider(request.preferredProvider())
+                .preferredModel(request.preferredModel())
+                .systemPromptOverride(request.systemPrompt())
+                .nextAgent(request.nextAgent())
+                .alertErrorRateThreshold(0.3)
+                .alertLatencyMsThreshold(10_000L)
+                .build();
+        AgentRegistryEntry saved = registryRepository.save(entry);
+        log.info("Custom agent '{}' created", name);
+        return saved;
+    }
+
+    /** Only custom (builtIn=false) agents can be deleted — built-in ones are Java code. */
+    public void deleteCustomAgent(String name) {
+        AgentRegistryEntry entry = registryRepository.findById(name)
+                .orElseThrow(() -> new IllegalArgumentException("Unknown agent: " + name));
+        if (entry.isBuiltIn()) {
+            throw new IllegalArgumentException(name + " is a built-in agent and can't be deleted, only disabled");
+        }
+        registryRepository.deleteById(name);
+        statsRepository.deleteById(name);
+    }
+
+    /** All enabled agents the router may pick from, for building its dynamic candidate list. */
+    public List<AgentRegistryEntry> enabledRoutableAgents() {
+        return registryRepository.findAll().stream()
+                .filter(AgentRegistryEntry::isEnabled)
+                .filter(e -> !"RouterAgent".equals(e.getId()))
+                .collect(Collectors.toList());
+    }
+
+    public Optional<AgentRegistryEntry> findEntry(String name) {
+        return registryRepository.findById(name);
     }
 
     public List<AgentInvocation> recentActivity(String agentName, int limit) {
@@ -157,6 +224,10 @@ public class AgentRegistryService {
                 .builtIn(entry.isBuiltIn())
                 .preferredProvider(entry.getPreferredProvider())
                 .preferredModel(entry.getPreferredModel())
+                .systemPromptOverride(entry.getSystemPromptOverride())
+                .nextAgent(entry.getNextAgent())
+                .alertErrorRateThreshold(entry.getAlertErrorRateThreshold())
+                .alertLatencyMsThreshold(entry.getAlertLatencyMsThreshold())
                 .totalCalls(stats != null ? stats.getTotalCalls() : 0)
                 .totalErrors(stats != null ? stats.getTotalErrors() : 0)
                 .errorRate(stats != null ? stats.errorRate() : 0)

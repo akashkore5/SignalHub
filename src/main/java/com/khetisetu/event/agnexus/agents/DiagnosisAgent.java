@@ -52,7 +52,7 @@ public class DiagnosisAgent implements AgentNode {
             messages.add(LLMMessage.user(context.getUserQuery()));
         }
 
-        LLMResponse response = llmRouter.chat(messages);
+        LLMResponse response = llmRouter.chat(messages, context.getPreferredProvider());
         long duration = System.currentTimeMillis() - startTime;
 
         String analysis = response.isSuccess() ? response.getContent() :
@@ -94,6 +94,10 @@ public class DiagnosisAgent implements AgentNode {
 
         if (context.getLanguage() != null && !"en".equals(context.getLanguage())) {
             prompt.append("\nRespond in the user's language: ").append(context.getLanguage()).append("\n");
+        }
+
+        if (context.getSystemPromptOverride() != null && !context.getSystemPromptOverride().isBlank()) {
+            prompt.append("\n**Additional admin instructions:** ").append(context.getSystemPromptOverride()).append("\n");
         }
 
         return prompt.toString();

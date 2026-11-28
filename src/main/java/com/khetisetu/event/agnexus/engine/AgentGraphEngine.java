@@ -4,6 +4,7 @@ import com.khetisetu.event.agnexus.llm.LLMMessage;
 import com.khetisetu.event.agnexus.memory.ConversationMemoryService;
 import com.khetisetu.event.agnexus.rag.KnowledgeDocument;
 import com.khetisetu.event.agnexus.rag.RAGService;
+import com.khetisetu.event.agnexus.registry.AgentRegistryEntry;
 import com.khetisetu.event.agnexus.registry.AgentRegistryService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,7 @@ public class AgentGraphEngine {
     private final ConversationMemoryService memoryService;
     private final RAGService ragService;
     private final AgentRegistryService registryService;
+    private final CustomAgentNode customAgentExecutor;
 
     @Value("${agent.max-iterations:10}")
     private int maxIterations;
@@ -41,14 +43,23 @@ public class AgentGraphEngine {
     public AgentGraphEngine(List<AgentNode> agentNodes,
                             ConversationMemoryService memoryService,
                             RAGService ragService,
-                            AgentRegistryService registryService) {
+                            AgentRegistryService registryService,
+                            CustomAgentNode customAgentExecutor) {
         for (AgentNode node : agentNodes) {
             nodes.put(node.getName(), node);
         }
         this.memoryService = memoryService;
         this.ragService = ragService;
         this.registryService = registryService;
+        this.customAgentExecutor = customAgentExecutor;
         log.info("AgentGraphEngine initialized with {} nodes: {}", nodes.size(), nodes.keySet());
+    }
+
+    /** True for a built-in node OR an enabled custom agent the registry knows about. */
+    private boolean isRoutable(String name) {
+        if (name == null) return false;
+        if (nodes.containsKey(name)) return true;
+        return registryService.findEntry(name).map(e -> !e.isBuiltIn()).orElse(false);
     }
 
     /**
@@ -73,7 +84,7 @@ public class AgentGraphEngine {
         AgentResponse lastResponse = null;
         context.setCurrentState(GraphState.ROUTING);
 
-        while (currentNodeName != null && nodes.containsKey(currentNodeName)) {
+        while (currentNodeName != null && isRoutable(currentNodeName)) {
             // Safety: prevent infinite loops
             context.setIterationCount(context.getIterationCount() + 1);
             if (context.getIterationCount() > maxIterations) {
@@ -109,11 +120,24 @@ public class AgentGraphEngine {
             log.info("Executing agent node: {} (iteration {})", currentNodeName, context.getIterationCount());
             context.setCurrentState(GraphState.PROCESSING);
 
+            // Admin-configured per-agent overrides, applied just before this node runs — built-in
+            // agents read these from AgentContext (see e.g. MarketAgent), custom agents get their
+            // whole prompt this way.
+            Optional<AgentRegistryEntry> registryEntry = registryService.findEntry(currentNodeName);
+            context.setPreferredProvider(registryEntry.map(AgentRegistryEntry::getPreferredProvider).orElse(null));
+            context.setSystemPromptOverride(registryEntry.map(AgentRegistryEntry::getSystemPromptOverride).orElse(null));
+
             AgentNode node = nodes.get(currentNodeName);
+            boolean usingCustomAgent = node == null;
             long nodeStartTime = System.currentTimeMillis();
 
             try {
-                lastResponse = node.execute(context);
+                if (usingCustomAgent && registryEntry.isEmpty()) {
+                    throw new IllegalStateException("No registry entry for custom agent " + currentNodeName);
+                }
+                lastResponse = usingCustomAgent
+                        ? customAgentExecutor.execute(context, registryEntry.get())
+                        : node.execute(context);
                 long nodeDuration = System.currentTimeMillis() - nodeStartTime;
 
                 lastResponse.setAgentName(currentNodeName);
@@ -135,7 +159,7 @@ public class AgentGraphEngine {
                 currentNodeName = lastResponse.getNextNode();
 
                 // Validate next node exists
-                if (currentNodeName != null && !nodes.containsKey(currentNodeName)) {
+                if (currentNodeName != null && !isRoutable(currentNodeName)) {
                     log.warn("Next node '{}' not found. Using GeneralChatAgent as fallback.", currentNodeName);
                     currentNodeName = nodes.containsKey("GeneralChatAgent") ? "GeneralChatAgent" : null;
                 }

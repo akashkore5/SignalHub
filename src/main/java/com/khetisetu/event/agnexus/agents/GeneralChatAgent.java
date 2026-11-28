@@ -51,9 +51,13 @@ public class GeneralChatAgent implements AgentNode {
             messages.addAll(context.getConversationHistory());
         }
 
+        if (context.getSystemPromptOverride() != null && !context.getSystemPromptOverride().isBlank()) {
+            messages.add(LLMMessage.system("Additional admin instructions: " + context.getSystemPromptOverride()));
+        }
+
         messages.add(LLMMessage.user(context.getUserQuery()));
 
-        LLMResponse response = llmRouter.chat(messages);
+        LLMResponse response = llmRouter.chat(messages, context.getPreferredProvider());
         long duration = System.currentTimeMillis() - startTime;
 
         String reply = response.isSuccess() ? response.getContent() :

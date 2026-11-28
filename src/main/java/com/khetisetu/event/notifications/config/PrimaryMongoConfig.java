@@ -20,7 +20,9 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
         "com.khetisetu.event.notifications.repository",
         "com.khetisetu.event.agnexus.memory",
         "com.khetisetu.event.agnexus.rag",
-        "com.khetisetu.event.agnexus.registry"
+        "com.khetisetu.event.agnexus.registry",
+        "com.khetisetu.event.agnexus.llm",
+        "com.khetisetu.event.agnexus.alerts"
     },
     mongoTemplateRef = "mongoTemplate"
 )

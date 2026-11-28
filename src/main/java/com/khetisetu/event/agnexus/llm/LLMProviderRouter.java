@@ -47,6 +47,29 @@ public class LLMProviderRouter {
      * @return LLM response with provider metadata
      */
     public LLMResponse chat(List<LLMMessage> messages) {
+        return chat(messages, null);
+    }
+
+    /**
+     * Chat, preferring a specific provider when the admin has set one for this agent (see
+     * AgentRegistryEntry.preferredProvider). Falls through to the normal failover chain if the
+     * preferred provider is null, unknown, or has no available keys — a preference is a hint,
+     * never a hard requirement that could break chat entirely.
+     *
+     * @param preferredProvider provider name to try first, or null for normal failover
+     */
+    public LLMResponse chat(List<LLMMessage> messages, String preferredProvider) {
+        if (preferredProvider != null && !preferredProvider.isBlank()) {
+            LLMProvider preferred = findProvider(preferredProvider);
+            if (preferred != null && preferred.isAvailable() && keyRotation.hasAvailableKeys(preferredProvider)) {
+                LLMResponse response = chatWithProvider(preferredProvider, messages);
+                if (response.isSuccess()) {
+                    return response;
+                }
+                log.warn("Preferred provider '{}' failed ({}), falling back to normal failover",
+                        preferredProvider, response.getError());
+            }
+        }
         return executeWithFailover(provider -> {
             String key = keyRotation.getCurrentKey(provider.getName());
             return provider.chat(messages, key);
