@@ -48,7 +48,7 @@ public class EmailTemplateRenderer {
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter
             .ofPattern("dd MMM yyyy, hh:mm a")
-            .withZone(ZoneId.systemDefault());
+            .withZone(ZoneId.of("Asia/Kolkata")); // Indian time: the server itself runs in UTC
 
     private final TemplateStore templateStore;
     private final TemplateEngine templateEngine;
