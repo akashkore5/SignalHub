@@ -88,7 +88,12 @@
 		<dependency>
 			<groupId>de.flapdoodle.embed</groupId>
 			<artifactId>de.flapdoodle.embed.mongo</artifactId>
-			<version>4.9.0</version>
+			<!-- 4.9.0's bundled de.flapdoodle.os doesn't recognize the Ubuntu version
+			     GitHub Actions' ubuntu-latest runner now ships, so it can't resolve a
+			     MongoDB download package and every test needing a Spring context
+			     (anything touching Mongo) fails in CI only, never locally. 4.33.0 is
+			     the confirmed fix (flapdoodle-oss/de.flapdoodle.embed.mongo#571). -->
+			<version>4.33.0</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
