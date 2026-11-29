@@ -132,8 +132,8 @@
         <p>Please review and manage the job details in the Kheti Setu app:</p>
 
         <div class="buttons">
-            <a th:href="'https://khetisetu.com/api/workers/applications/' + ${applicationId} + '/CONFIRMED/' + ${apiKey}/approve'" class="button">Confirm Booking</a>
-            <a th:href="'https://khetisetu.com/api/workers/applications/' + ${applicationId} + '/REJECTED/' + ${apiKey}/approve'" class="button cancel-button">Cancel Booking</a>
+            <a th:href="'https://khetisetu.com/api/workers/applications/' + ${applicationId} + '/CONFIRMED/' + ${apiKey} + '/approve'" class="button">Confirm Booking</a>
+            <a th:href="'https://khetisetu.com/api/workers/applications/' + ${applicationId} + '/REJECTED/' + ${apiKey} + '/approve'" class="button cancel-button">Cancel Booking</a>
             <a th:href="'https://khetisetu.com/api/workers/jobs/' + ${applicationId} + '/applied'" class="button">View Job Application</a>
         </div>
     </div>

@@ -1,0 +1,19 @@
+<h2>नया बुकिंग अनुरोध</h2>
+<div class="alert">यदि नियत तारीख से पहले स्वीकृत नहीं किया गया तो यह बुकिंग <strong>स्वतः रद्द</strong> हो जाएगी।</div>
+<p>प्रिय <strong>{{ownerName}}</strong>,</p>
+<p><strong>{{userName}}</strong> आपका <strong>{{equipmentName}}</strong> बुक करना चाहते हैं।</p>
+<table class="details">
+  <tr><td class="label">उपकरण</td><td class="value">{{equipmentName}} ({{equipmentType}})</td></tr>
+  <tr><td class="label">बुक करने वाले</td><td class="value">{{userName}}</td></tr>
+  <tr><td class="label">प्रारंभ तिथि</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">समाप्ति तिथि</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">कुल कीमत</td><td class="value">&#8377;{{totalPrice}}</td></tr>
+  <tr><td class="label">स्थिति</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">बुकिंग आईडी</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>कृपया इस बुकिंग की पुष्टि करें या इसे अस्वीकार करें।</p>
+<div class="buttons">
+  <a class="button" href="{{confirmUrl}}">बुकिंग की पुष्टि करें</a>
+  <a class="button secondary" href="{{rejectUrl}}">बुकिंग अस्वीकार करें</a>
+  <a class="button secondary" href="{{notificationUrl}}">बुकिंग देखें</a>
+</div>

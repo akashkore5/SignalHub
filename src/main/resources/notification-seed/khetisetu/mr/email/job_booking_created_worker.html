@@ -1,0 +1,17 @@
+<h2>विनंती पाठवली</h2>
+<p>प्रिय <strong>{{userName}}</strong>,</p>
+<p><strong>{{jobTitle}}</strong> कामासाठी तुमची विनंती <strong>{{ownerName}}</strong> यांना पाठवली आहे.</p>
+<table class="details">
+  <tr><td class="label">काम</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">नियोक्ता</td><td class="value">{{ownerName}}</td></tr>
+  <tr><td class="label">मजुरी</td><td class="value">&#8377;{{wage}} / दिवस</td></tr>
+  <tr><td class="label">गाव</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">प्रारंभ तारीख</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">समाप्ती तारीख</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">स्थिती</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">बुकिंग आयडी</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>नियोक्त्याने निश्चित करताच आम्ही तुम्हाला कळवू.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">बुकिंग पहा</a>
+</div>

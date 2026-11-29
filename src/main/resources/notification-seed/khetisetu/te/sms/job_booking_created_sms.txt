@@ -1,0 +1,1 @@
+KhetiSetu: {{jobTitle}} పని కోసం కొత్త బుకింగ్ {{bookingId}}, {{startDate}} నుండి. స్థితి: {{status}}. వివరాల కోసం యాప్ తెరవండి.

@@ -1,0 +1,17 @@
+<h2>முன்பதிவு செய்யப்பட்டது</h2>
+<p>அன்புள்ள <strong>{{userName}}</strong>,</p>
+<p><strong>{{equipmentName}}</strong>-க்கான உங்கள் முன்பதிவு <strong>{{ownerName}}</strong>-க்கு அனுப்பப்பட்டது.</p>
+<table class="details">
+  <tr><td class="label">உபகரணம்</td><td class="value">{{equipmentName}} ({{equipmentType}})</td></tr>
+  <tr><td class="label">உரிமையாளர்</td><td class="value">{{ownerName}}</td></tr>
+  <tr><td class="label">கிராமம்</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">தொடக்க தேதி</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">முடிவு தேதி</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">மொத்த விலை</td><td class="value">&#8377;{{totalPrice}}</td></tr>
+  <tr><td class="label">நிலை</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">முன்பதிவு ஐடி</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>உரிமையாளர் உறுதிசெய்தவுடன் உங்களுக்குத் தெரிவிப்போம்.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">முன்பதிவைப் பார்</a>
+</div>

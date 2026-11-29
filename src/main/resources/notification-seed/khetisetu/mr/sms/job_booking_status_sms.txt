@@ -1,0 +1,1 @@
+KhetiSetu: {{jobTitle}} कामाचे बुकिंग {{bookingId}} आता {{status}} आहे. माहितीसाठी अ‍ॅप उघडा.

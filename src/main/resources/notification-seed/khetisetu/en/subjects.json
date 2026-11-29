@@ -1,0 +1,8 @@
+{
+  "equipment_booking_created_owner": "New booking request for {{equipmentName}}",
+  "equipment_booking_created_user": "Your booking for {{equipmentName}} is placed",
+  "equipment_booking_status": "{{equipmentName}} booking is {{status}}",
+  "job_booking_created_employer": "{{userName}} wants to work on {{jobTitle}}",
+  "job_booking_created_worker": "Your request for {{jobTitle}} is sent",
+  "job_booking_status": "{{jobTitle}} booking is {{status}}"
+}

@@ -1,0 +1,17 @@
+<h2>बुकिंग झाले</h2>
+<p>प्रिय <strong>{{userName}}</strong>,</p>
+<p><strong>{{equipmentName}}</strong> साठी तुमचे बुकिंग <strong>{{ownerName}}</strong> यांना पाठवले आहे.</p>
+<table class="details">
+  <tr><td class="label">उपकरण</td><td class="value">{{equipmentName}} ({{equipmentType}})</td></tr>
+  <tr><td class="label">मालक</td><td class="value">{{ownerName}}</td></tr>
+  <tr><td class="label">गाव</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">प्रारंभ तारीख</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">समाप्ती तारीख</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">एकूण किंमत</td><td class="value">&#8377;{{totalPrice}}</td></tr>
+  <tr><td class="label">स्थिती</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">बुकिंग आयडी</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>मालकाने निश्चित करताच आम्ही तुम्हाला कळवू.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">बुकिंग पहा</a>
+</div>

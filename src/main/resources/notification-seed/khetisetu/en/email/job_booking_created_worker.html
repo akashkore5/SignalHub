@@ -1,0 +1,17 @@
+<h2>Request sent</h2>
+<p>Dear <strong>{{userName}}</strong>,</p>
+<p>Your request to work on <strong>{{jobTitle}}</strong> has been sent to <strong>{{ownerName}}</strong>.</p>
+<table class="details">
+  <tr><td class="label">Job</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">Employer</td><td class="value">{{ownerName}}</td></tr>
+  <tr><td class="label">Wage</td><td class="value">&#8377;{{wage}} / day</td></tr>
+  <tr><td class="label">Village</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">Start date</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">End date</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">Status</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">Booking ID</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>We will let you know as soon as the employer confirms it.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">View booking</a>
+</div>

@@ -1,0 +1,1 @@
+KhetiSetu: {{equipmentName}} ಗಾಗಿ ಹೊಸ ಬುಕಿಂಗ್ {{bookingId}}, {{startDate}} ರಿಂದ. ಸ್ಥಿತಿ: {{status}}. ವಿವರಗಳಿಗೆ ಆ್ಯಪ್ ತೆರೆಯಿರಿ.

@@ -1,0 +1,18 @@
+<h2>కొత్త కార్మికుడి అభ్యర్థన</h2>
+<div class="alert">నిర్ణీత తేదీలోపు ఆమోదించకపోతే ఈ బుకింగ్ <strong>స్వయంచాలకంగా రద్దు</strong> అవుతుంది.</div>
+<p>ప్రియమైన <strong>{{ownerName}}</strong>,</p>
+<p><strong>{{userName}}</strong> మీ <strong>{{jobTitle}}</strong> పనిలో పని చేయాలనుకుంటున్నారు.</p>
+<table class="details">
+  <tr><td class="label">పని</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">కార్మికుడు</td><td class="value">{{userName}}</td></tr>
+  <tr><td class="label">ప్రారంభ తేదీ</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">ముగింపు తేదీ</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">స్థితి</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">బుకింగ్ ఐడి</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>దయచేసి ఈ అభ్యర్థనను నిర్ధారించండి లేదా తిరస్కరించండి.</p>
+<div class="buttons">
+  <a class="button" href="{{confirmUrl}}">బుకింగ్ నిర్ధారించండి</a>
+  <a class="button secondary" href="{{rejectUrl}}">బుకింగ్ తిరస్కరించండి</a>
+  <a class="button secondary" href="{{notificationUrl}}">బుకింగ్ చూడండి</a>
+</div>

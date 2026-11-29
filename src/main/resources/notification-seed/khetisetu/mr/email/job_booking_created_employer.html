@@ -1,0 +1,18 @@
+<h2>नवीन कामगार विनंती</h2>
+<div class="alert">जर अंतिम तारखेपूर्वी मंजूर केले नाही तर हे बुकिंग <strong>स्वयंचलितपणे रद्द</strong> होईल.</div>
+<p>प्रिय <strong>{{ownerName}}</strong>,</p>
+<p><strong>{{userName}}</strong> यांना तुमच्या <strong>{{jobTitle}}</strong> कामावर काम करायचे आहे.</p>
+<table class="details">
+  <tr><td class="label">काम</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">कामगार</td><td class="value">{{userName}}</td></tr>
+  <tr><td class="label">प्रारंभ तारीख</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">समाप्ती तारीख</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">स्थिती</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">बुकिंग आयडी</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>कृपया ही विनंती निश्चित करा किंवा नाकारा.</p>
+<div class="buttons">
+  <a class="button" href="{{confirmUrl}}">बुकिंग निश्चित करा</a>
+  <a class="button secondary" href="{{rejectUrl}}">बुकिंग नाकारा</a>
+  <a class="button secondary" href="{{notificationUrl}}">बुकिंग पहा</a>
+</div>

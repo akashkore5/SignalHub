@@ -1,0 +1,8 @@
+{
+  "equipment_booking_created_owner": "{{equipmentName}} के लिए नया बुकिंग अनुरोध",
+  "equipment_booking_created_user": "{{equipmentName}} के लिए आपकी बुकिंग हो गई",
+  "equipment_booking_status": "{{equipmentName}} बुकिंग अब {{status}} है",
+  "job_booking_created_employer": "{{userName}} {{jobTitle}} पर काम करना चाहते हैं",
+  "job_booking_created_worker": "{{jobTitle}} के लिए आपका अनुरोध भेजा गया",
+  "job_booking_status": "{{jobTitle}} बुकिंग अब {{status}} है"
+}

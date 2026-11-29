@@ -1,0 +1,8 @@
+{
+  "equipment_booking_created_owner": "{{equipmentName}}-க்கு புதிய முன்பதிவு கோரிக்கை",
+  "equipment_booking_created_user": "{{equipmentName}}-க்கான உங்கள் முன்பதிவு செய்யப்பட்டது",
+  "equipment_booking_status": "{{equipmentName}} முன்பதிவு இப்போது {{status}}",
+  "job_booking_created_employer": "{{userName}} {{jobTitle}} வேலையில் பணியாற்ற விரும்புகிறார்",
+  "job_booking_created_worker": "{{jobTitle}}-க்கான உங்கள் கோரிக்கை அனுப்பப்பட்டது",
+  "job_booking_status": "{{jobTitle}} முன்பதிவு இப்போது {{status}}"
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{tenantName}}</title>
+  <style>
+    body { margin: 0; padding: 0; background: #f4f4f4; font-family: Arial, Helvetica, sans-serif; }
+    .container { max-width: 640px; margin: 30px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+    .banner { background: #8FCB81; background: linear-gradient(135deg, #8FCB81, #F9E79F); padding: 24px 20px; text-align: center; color: #2f2f2f; }
+    .banner img { max-width: 80px; }
+    .banner .date { margin: 8px 0 0; font-size: 14px; }
+    .content { padding: 24px 20px 30px; color: #555555; font-size: 15px; line-height: 1.7; }
+    .content h2 { margin: 0 0 16px; font-size: 22px; color: #333333; }
+    .alert { background: #fffbe6; color: #ad6800; padding: 12px; margin: 0 0 20px; border-radius: 8px; border: 1px solid #ffe58f; font-size: 14px; text-align: center; }
+    .details { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .details td { padding: 8px 4px; border-bottom: 1px solid #eeeeee; font-size: 15px; vertical-align: top; }
+    .details td.label { width: 40%; color: #888888; }
+    .details td.value { color: #333333; font-weight: bold; }
+    .buttons { text-align: center; margin: 24px 0 0; }
+    .button { display: inline-block; margin: 6px; padding: 12px 20px; background: #28a745; color: #ffffff !important; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; }
+    .button.secondary { background: #ffffff; color: #28a745 !important; border: 2px solid #28a745; }
+    .footer { background: #fafafa; padding: 20px; text-align: center; font-size: 13px; color: #999999; border-top: 1px solid #eeeeee; }
+    .footer a { color: #28a745; text-decoration: none; }
+    @media only screen and (max-width: 600px) {
+      .container { margin: 10px; border-radius: 0; }
+      .button { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner">
+      <img src="{{logoUrl}}" alt="{{tenantName}}">
+      <p class="date">{{createdDate}}</p>
+    </div>
+
+    <div class="content">
+      {{{content}}}
+    </div>
+
+    <div class="footer">
+      <p>धन्यवाद,<br>{{tenantName}} टीम</p>
+      <p><a href="{{siteUrl}}">{{siteUrl}}</a> &middot; <a href="{{siteUrl}}/unsubscribe?email={{recipientEmail}}">सदस्यता रद्द करा</a></p>
+      <img src="{{siteUrl}}/api/notifications/track?notificationId={{notificationId}}" width="1" height="1" alt="">
+    </div>
+  </div>
+</body>
+</html>

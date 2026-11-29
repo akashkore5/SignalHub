@@ -1,0 +1,18 @@
+<h2>New worker request</h2>
+<div class="alert">This booking will be <strong>cancelled automatically</strong> if it is not approved before the due date.</div>
+<p>Dear <strong>{{ownerName}}</strong>,</p>
+<p><strong>{{userName}}</strong> wants to work on your job <strong>{{jobTitle}}</strong>.</p>
+<table class="details">
+  <tr><td class="label">Job</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">Worker</td><td class="value">{{userName}}</td></tr>
+  <tr><td class="label">Start date</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">End date</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">Status</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">Booking ID</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>Please confirm or reject this request.</p>
+<div class="buttons">
+  <a class="button" href="{{confirmUrl}}">Confirm booking</a>
+  <a class="button secondary" href="{{rejectUrl}}">Reject booking</a>
+  <a class="button secondary" href="{{notificationUrl}}">View booking</a>
+</div>

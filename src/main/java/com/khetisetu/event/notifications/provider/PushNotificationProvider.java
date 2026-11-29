@@ -103,7 +103,7 @@ public class PushNotificationProvider implements NotificationProvider {
         String body = params.get("body");
         if (title == null || title.isBlank() || body == null || body.isBlank()) {
             NotificationTemplateService.Content resolved = templateService.resolve(
-                    event.templateName(), event.language(), params);
+                    event.tenantId(), event.templateName(), event.language(), params);
             if (title == null || title.isBlank()) {
                 title = resolved.title();
             }

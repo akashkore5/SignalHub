@@ -1,0 +1,1 @@
+KhetiSetu: {{equipmentName}} चे बुकिंग {{bookingId}} आता {{status}} आहे. माहितीसाठी अ‍ॅप उघडा.
