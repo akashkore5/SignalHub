@@ -1,0 +1,178 @@
+{
+  "tenantId": "khetisetu",
+  "languages": [
+    "en",
+    "hi",
+    "mr",
+    "kn",
+    "ta",
+    "te"
+  ],
+  "templates": [
+    {
+      "kind": "LAYOUT",
+      "name": "default",
+      "defaultLayout": true,
+      "description": "Standard KhetiSetu email look: green banner, logo, date, footer with unsubscribe link. Content templates use its CSS classes: alert, details (label/value), buttons, button, button secondary.",
+      "placeholders": [
+        "tenantName",
+        "logoUrl",
+        "createdDate",
+        "content",
+        "siteUrl",
+        "recipientEmail",
+        "notificationId"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "equipment_booking_created_owner",
+      "channel": "EMAIL",
+      "description": "Sent to the equipment owner when a farmer books their equipment. Has Confirm / Reject buttons.",
+      "placeholders": [
+        "equipmentName",
+        "ownerName",
+        "userName",
+        "equipmentType",
+        "startDate",
+        "endDate",
+        "totalPrice",
+        "status",
+        "bookingId",
+        "confirmUrl",
+        "rejectUrl"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "equipment_booking_created_user",
+      "channel": "EMAIL",
+      "description": "Sent to the farmer who booked the equipment.",
+      "placeholders": [
+        "equipmentName",
+        "userName",
+        "ownerName",
+        "equipmentType",
+        "village",
+        "startDate",
+        "endDate",
+        "totalPrice",
+        "status",
+        "bookingId"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "equipment_booking_status",
+      "channel": "EMAIL",
+      "description": "Sent to both the farmer and the owner when an equipment booking changes status.",
+      "placeholders": [
+        "equipmentName",
+        "status",
+        "recipientName",
+        "equipmentType",
+        "startDate",
+        "endDate",
+        "totalPrice",
+        "bookingId"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_booking_created_employer",
+      "channel": "EMAIL",
+      "description": "Sent to the employer when a worker asks to work on their job. Has Confirm / Reject buttons.",
+      "placeholders": [
+        "userName",
+        "jobTitle",
+        "ownerName",
+        "jobType",
+        "startDate",
+        "endDate",
+        "status",
+        "bookingId",
+        "confirmUrl",
+        "rejectUrl"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_booking_created_worker",
+      "channel": "EMAIL",
+      "description": "Sent to the worker who asked to work on a job.",
+      "placeholders": [
+        "jobTitle",
+        "userName",
+        "ownerName",
+        "jobType",
+        "wage",
+        "village",
+        "startDate",
+        "endDate",
+        "status",
+        "bookingId"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_booking_status",
+      "channel": "EMAIL",
+      "description": "Sent to both the worker and the employer when a job booking changes status.",
+      "placeholders": [
+        "jobTitle",
+        "status",
+        "recipientName",
+        "jobType",
+        "startDate",
+        "endDate",
+        "bookingId"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "equipment_booking_created_sms",
+      "channel": "SMS",
+      "description": "SMS to the farmer and the owner when an equipment booking is created.",
+      "placeholders": [
+        "bookingId",
+        "equipmentName",
+        "startDate",
+        "status"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "equipment_booking_status_sms",
+      "channel": "SMS",
+      "description": "SMS to the farmer and the owner when an equipment booking changes status.",
+      "placeholders": [
+        "bookingId",
+        "equipmentName",
+        "status"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_booking_created_sms",
+      "channel": "SMS",
+      "description": "SMS to the worker and the employer when a job booking is created.",
+      "placeholders": [
+        "bookingId",
+        "jobTitle",
+        "startDate",
+        "status"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_booking_status_sms",
+      "channel": "SMS",
+      "description": "SMS to the worker and the employer when a job booking changes status.",
+      "placeholders": [
+        "bookingId",
+        "jobTitle",
+        "status"
+      ]
+    }
+  ]
+}

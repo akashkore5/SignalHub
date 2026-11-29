@@ -137,7 +137,7 @@
         <div class="buttons">
             <a th:href="'https://khetisetu.com/api/bookings/updateStatus/' + ${bookingId} + '/CONFIRMED/' + ${apiKey}" class="button">बुकिंग निश्चित करा</a>
             <a th:href="'https://khetisetu.com/api/bookings/updateStatus/' + ${bookingId} + '/REJECTED/' + ${apiKey}" class="button cancel-button">बुकिंग रद्द करा</a>
-            <a th:href="'https://khetisetu.com/api/bookings/resource/' + ${resourceId}" class="button">बुकिंग पहा</a>
+            <a th:href="${notificationUrl}" class="button">बुकिंग पहा</a>
         </div>
     </div>
 

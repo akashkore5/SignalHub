@@ -1,0 +1,1 @@
+KhetiSetu: New booking {{bookingId}} for job {{jobTitle}} from {{startDate}}. Status: {{status}}. Open the app for details.

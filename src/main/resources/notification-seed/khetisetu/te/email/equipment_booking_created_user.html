@@ -1,0 +1,17 @@
+<h2>బుకింగ్ చేయబడింది</h2>
+<p>ప్రియమైన <strong>{{userName}}</strong>,</p>
+<p><strong>{{equipmentName}}</strong> కోసం మీ బుకింగ్ <strong>{{ownerName}}</strong> కు పంపబడింది.</p>
+<table class="details">
+  <tr><td class="label">పరికరం</td><td class="value">{{equipmentName}} ({{equipmentType}})</td></tr>
+  <tr><td class="label">యజమాని</td><td class="value">{{ownerName}}</td></tr>
+  <tr><td class="label">గ్రామం</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">ప్రారంభ తేదీ</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">ముగింపు తేదీ</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">మొత్తం ధర</td><td class="value">&#8377;{{totalPrice}}</td></tr>
+  <tr><td class="label">స్థితి</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">బుకింగ్ ఐడి</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>యజమాని నిర్ధారించిన వెంటనే మీకు తెలియజేస్తాము.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">బుకింగ్ చూడండి</a>
+</div>

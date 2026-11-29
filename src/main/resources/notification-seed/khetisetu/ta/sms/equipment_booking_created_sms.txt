@@ -1,0 +1,1 @@
+KhetiSetu: {{equipmentName}}-க்கு புதிய முன்பதிவு {{bookingId}}, {{startDate}} முதல். நிலை: {{status}}. விவரங்களுக்கு ஆப்பைத் திறக்கவும்.

@@ -1,0 +1,14 @@
+<h2>बुकिंग की स्थिति बदली</h2>
+<p>प्रिय <strong>{{recipientName}}</strong>,</p>
+<p>काम <strong>{{jobTitle}}</strong> के लिए आपकी बुकिंग अब <strong>{{status}}</strong> है।</p>
+<table class="details">
+  <tr><td class="label">काम</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">प्रारंभ तिथि</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">समाप्ति तिथि</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">स्थिति</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">बुकिंग आईडी</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>पूरी जानकारी के लिए ऐप खोलें।</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">बुकिंग देखें</a>
+</div>

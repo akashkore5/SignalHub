@@ -1,0 +1,17 @@
+<h2>अनुरोध भेजा गया</h2>
+<p>प्रिय <strong>{{userName}}</strong>,</p>
+<p><strong>{{jobTitle}}</strong> पर काम करने का आपका अनुरोध <strong>{{ownerName}}</strong> को भेज दिया गया है।</p>
+<table class="details">
+  <tr><td class="label">काम</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">नियोक्ता</td><td class="value">{{ownerName}}</td></tr>
+  <tr><td class="label">मज़दूरी</td><td class="value">&#8377;{{wage}} / दिन</td></tr>
+  <tr><td class="label">गाँव</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">प्रारंभ तिथि</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">समाप्ति तिथि</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">स्थिति</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">बुकिंग आईडी</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>नियोक्ता के पुष्टि करते ही हम आपको सूचित करेंगे।</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">बुकिंग देखें</a>
+</div>

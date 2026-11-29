@@ -1,0 +1,18 @@
+<h2>ಹೊಸ ಕಾರ್ಮಿಕ ವಿನಂತಿ</h2>
+<div class="alert">ನಿಗದಿತ ದಿನಾಂಕದೊಳಗೆ ಅನುಮೋದಿಸದಿದ್ದರೆ ಈ ಬುಕಿಂಗ್ <strong>ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರದ್ದಾಗುತ್ತದೆ</strong>.</div>
+<p>ಆತ್ಮೀಯ <strong>{{ownerName}}</strong>,</p>
+<p><strong>{{userName}}</strong> ಅವರು ನಿಮ್ಮ <strong>{{jobTitle}}</strong> ಕೆಲಸದಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತಾರೆ.</p>
+<table class="details">
+  <tr><td class="label">ಕೆಲಸ</td><td class="value">{{jobTitle}} ({{jobType}})</td></tr>
+  <tr><td class="label">ಕಾರ್ಮಿಕರು</td><td class="value">{{userName}}</td></tr>
+  <tr><td class="label">ಪ್ರಾರಂಭ ದಿನಾಂಕ</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">ಅಂತಿಮ ದಿನಾಂಕ</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">ಸ್ಥಿತಿ</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">ಬುಕಿಂಗ್ ಐಡಿ</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>ದಯವಿಟ್ಟು ಈ ವಿನಂತಿಯನ್ನು ದೃಢೀಕರಿಸಿ ಅಥವಾ ತಿರಸ್ಕರಿಸಿ.</p>
+<div class="buttons">
+  <a class="button" href="{{confirmUrl}}">ಬುಕಿಂಗ್ ದೃಢೀಕರಿಸಿ</a>
+  <a class="button secondary" href="{{rejectUrl}}">ಬುಕಿಂಗ್ ತಿರಸ್ಕರಿಸಿ</a>
+  <a class="button secondary" href="{{notificationUrl}}">ಬುಕಿಂಗ್ ನೋಡಿ</a>
+</div>

@@ -1,0 +1,19 @@
+<h2>New booking request</h2>
+<div class="alert">This booking will be <strong>cancelled automatically</strong> if it is not approved before the due date.</div>
+<p>Dear <strong>{{ownerName}}</strong>,</p>
+<p><strong>{{userName}}</strong> wants to book your <strong>{{equipmentName}}</strong>.</p>
+<table class="details">
+  <tr><td class="label">Equipment</td><td class="value">{{equipmentName}} ({{equipmentType}})</td></tr>
+  <tr><td class="label">Booked by</td><td class="value">{{userName}}</td></tr>
+  <tr><td class="label">Start date</td><td class="value">{{startDate}}</td></tr>
+  <tr><td class="label">End date</td><td class="value">{{endDate}}</td></tr>
+  <tr><td class="label">Total price</td><td class="value">&#8377;{{totalPrice}}</td></tr>
+  <tr><td class="label">Status</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">Booking ID</td><td class="value">{{bookingId}}</td></tr>
+</table>
+<p>Please confirm or reject this booking.</p>
+<div class="buttons">
+  <a class="button" href="{{confirmUrl}}">Confirm booking</a>
+  <a class="button secondary" href="{{rejectUrl}}">Reject booking</a>
+  <a class="button secondary" href="{{notificationUrl}}">View booking</a>
+</div>

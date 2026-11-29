@@ -45,6 +45,9 @@ public class Tenant {
     /** Product's public site, used in template footers and links. */
     private String siteUrl;
 
+    /** Logo shown in the email layout. When empty, siteUrl + "/logo.png" is used. */
+    private String logoUrl;
+
     public String resolvedReplyTo() {
         return (replyTo == null || replyTo.isBlank()) ? senderEmail : replyTo;
     }
