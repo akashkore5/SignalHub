@@ -97,6 +97,17 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
+			<!-- flapdoodle's archive-extraction code (unpacking the downloaded mongod
+			     binary) needs org.apache.commons.io.build.AbstractStreamBuilder, but
+			     doesn't pull commons-io in itself, so without this, extraction throws
+			     NoClassDefFoundError the first time a test actually starts an embedded
+			     Mongo (never reached before 4.33.0, since resolution failed earlier). -->
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.22.0</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
 			<groupId>org.awaitility</groupId>
 			<artifactId>awaitility</artifactId>
 			<version>4.2.0</version>
