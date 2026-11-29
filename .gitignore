@@ -23,6 +23,12 @@ target/
 # ${{ secrets.X }}), unlike application.yml -- always track them.
 !.github/workflows/*.yml
 *.properties
+# Same reasoning as the workflow exception above: test resource properties are
+# meant to hold dummy/safe values only (never real credentials, unlike
+# application.properties), and the fact this was never committed meant CI had
+# zero test configuration -- not "defaults", literally nothing -- the whole
+# time, silently papered over on every dev machine by their own untracked copy.
+!src/test/resources/*.properties
 *.log
 
 ### NetBeans ###
