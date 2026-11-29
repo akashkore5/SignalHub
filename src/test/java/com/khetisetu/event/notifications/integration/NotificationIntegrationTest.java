@@ -56,6 +56,10 @@ class NotificationIntegrationTest {
         registry.add("spring.data.mongodb.port", () -> port);
         registry.add("spring.data.mongodb.host", () -> "localhost");
         registry.add("spring.data.mongodb.uri", () -> "mongodb://localhost:" + port + "/test");
+        // LogsMongoConfig's second Mongo connection has no :default and this test
+        // loads the full context, so it needs this too (same instance, separate db).
+        registry.add("spring.data.mongodb.logs.uri", () -> "mongodb://localhost:" + port + "/test_logs");
+        registry.add("spring.data.mongodb.logs.database", () -> "test_logs");
     }
 
     @AfterAll

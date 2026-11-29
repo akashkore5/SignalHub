@@ -28,6 +28,11 @@ class EventApplicationTests {
 				.current();
 		int port = mongodProcess.getServerAddress().getPort();
 		registry.add("spring.data.mongodb.uri", () -> "mongodb://localhost:" + port + "/test");
+		// LogsMongoConfig wires a second Mongo connection (no default, unlike most
+		// @Value properties here) -- same embedded instance, separate database name
+		// is enough for a context-loads check; it doesn't need a second mongod.
+		registry.add("spring.data.mongodb.logs.uri", () -> "mongodb://localhost:" + port + "/test_logs");
+		registry.add("spring.data.mongodb.logs.database", () -> "test_logs");
 	}
 
 	@AfterAll
