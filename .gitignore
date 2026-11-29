@@ -19,6 +19,9 @@ target/
 *.iml
 *.ipr
 *.yml
+# Workflow files never hold real secrets (they reference them via
+# ${{ secrets.X }}), unlike application.yml -- always track them.
+!.github/workflows/*.yml
 *.properties
 *.log
 
