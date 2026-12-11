@@ -59,7 +59,10 @@ for i in $(seq 1 60); do
       docker logs --since 2m "$NAME" 2>&1 | grep -B2 'Fatal consumer exception' | tail -5
       die "a Kafka listener died on startup (see above) — the service is up but partly deaf"
     fi
-    docker logs --since 2m "$NAME" 2>&1 | grep 'partitions assigned' | sed 's/^/    /' | tail -8
+    # Informational only: no assignment logged yet is not a failed deploy, and
+    # under `set -euo pipefail` an unmatched grep would kill the script here --
+    # reporting failure for a container that is already up and healthy.
+    docker logs --since 2m "$NAME" 2>&1 | grep 'partitions assigned' | sed 's/^/    /' | tail -8 || true
     exit 0
   fi
   sleep 1
