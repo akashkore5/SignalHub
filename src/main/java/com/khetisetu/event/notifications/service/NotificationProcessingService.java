@@ -17,15 +17,11 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.retry.annotation.Backoff;
-import org.springframework.retry.annotation.Retryable;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 import static com.khetisetu.event.constants.EntityConstants.*;
@@ -48,33 +44,40 @@ public class NotificationProcessingService {
     private static final String IDEMPOTENCY_KEY = "idempotency:notif:%s";
 
     // === PROCESS DIRECT EVENT ===
-    @Async
-    @Retryable(maxAttempts = 4, backoff = @Backoff(delay = 1000, multiplier = 2))
-    public void process(NotificationEvent event) throws Exception {
-        String eventId = UUID.randomUUID().toString();
+    /**
+     * @param messageId identifies the Kafka record, not this delivery of it: a redelivery
+     *                  after a rebalance carries the same id and is skipped. It used to be a
+     *                  fresh UUID per call, so the lock never matched and duplicates went out.
+     */
+    public void process(NotificationEvent event, String messageId) throws Exception {
         String userId = event.recipient();
 
-        MDC.put("traceId", eventId);
-        MDC.put("eventId", eventId);
+        MDC.put("traceId", messageId);
+        MDC.put("eventId", messageId);
         MDC.put("userId", userId);
         MDC.put("type", event.type());
 
-        log.info("Processing direct notification");
+        try {
+            log.info("Processing direct notification");
 
-        if (!acquireIdempotencyLock(eventId)) {
-            log.info("Duplicate direct event");
+            if (!acquireIdempotencyLock(messageId)) {
+                log.info("Duplicate direct event");
+                return;
+            }
+
+            try {
+                processRequest(toRequestEvent(event, messageId, userId));
+            } catch (Exception e) {
+                // Let the container's retry/DLQ have another go; the lock would block it.
+                releaseIdempotencyLock(messageId);
+                throw e;
+            }
+        } finally {
             MDC.clear();
-            return;
         }
-
-        NotificationRequestEvent req = toRequestEvent(event, eventId, userId);
-        processRequest(req);
-        MDC.clear();
     }
 
     // === PROCESS RULE-BASED EVENT ===
-    @Async
-    @Retryable(maxAttempts = 4, backoff = @Backoff(delay = 1000, multiplier = 2))
     public void process(NotificationRequestEvent event) throws Exception {
         String traceId = event.triggerId() != null ? event.triggerId() : event.eventId();
 
@@ -83,16 +86,23 @@ public class NotificationProcessingService {
         MDC.put("userId", event.userId());
         MDC.put("type", event.type());
 
-        log.info("Processing rule-based notification");
+        try {
+            log.info("Processing rule-based notification");
 
-        if (!acquireIdempotencyLock(event.eventId())) {
-            log.info("Duplicate rule event");
+            if (!acquireIdempotencyLock(event.eventId())) {
+                log.info("Duplicate rule event");
+                return;
+            }
+
+            try {
+                processRequest(event);
+            } catch (Exception e) {
+                releaseIdempotencyLock(event.eventId());
+                throw e;
+            }
+        } finally {
             MDC.clear();
-            return;
         }
-
-        processRequest(event);
-        MDC.clear();
     }
 
     private void processRequest(NotificationRequestEvent event) throws Exception {
@@ -227,6 +237,15 @@ public class NotificationProcessingService {
         } catch (Exception e) {
             log.warn("Redis unavailable for idempotency check (eventId={}). Proceeding anyway.", eventId);
             return true; // Allow processing when Redis is down
+        }
+    }
+
+    /** A failed event must be retryable, so its lock goes when processing throws. */
+    private void releaseIdempotencyLock(String eventId) {
+        try {
+            redisTemplate.delete(String.format(IDEMPOTENCY_KEY, eventId));
+        } catch (Exception e) {
+            log.warn("Could not release idempotency lock (eventId={}): {}", eventId, e.getMessage());
         }
     }
 

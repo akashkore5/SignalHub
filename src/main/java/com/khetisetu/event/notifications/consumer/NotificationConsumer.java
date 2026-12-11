@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.kafka.support.KafkaHeaders;
+import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -56,18 +58,23 @@ public class NotificationConsumer {
     @KafkaListener(topics = "notifications",
             groupId = "notification-event-group",
             containerFactory = "directFactory")
-    public void consumeDirectNotificationEvent(NotificationEvent event, Acknowledgment ack) throws Exception {
+    public void consumeDirectNotificationEvent(NotificationEvent event,
+                                               @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
+                                               @Header(KafkaHeaders.OFFSET) long offset,
+                                               Acknowledgment ack) throws Exception {
 
         log.info("RECEIVED NotificationEvent from Kafka topic 'notifications': {}", event);
 
-        var traceId = UUID.randomUUID().toString();
-        MDC.put("traceId", traceId);
-        MDC.put("eventId", null);
+        // NotificationEvent carries no id of its own, so the record's own coordinates are
+        // the identity: a redelivery of the same record repeats them, a new send never does.
+        var messageId = "notifications-" + partition + "-" + offset;
+        MDC.put("traceId", messageId);
+        MDC.put("eventId", messageId);
 
-        Span span = createSpan("process.direct.notification", event.type(), traceId, null);
+        Span span = createSpan("process.direct.notification", event.type(), messageId, messageId);
 
         try (var scope = span.makeCurrent()) {
-            processingService.process(event);
+            processingService.process(event, messageId);
             ack.acknowledge();
             span.setStatus(StatusCode.OK);
 

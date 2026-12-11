@@ -1,6 +1,7 @@
 package com.khetisetu.event.notifications.service;
 
 import com.khetisetu.event.logs.service.LogService;
+import com.khetisetu.event.notifications.dto.NotificationEvent;
 import com.khetisetu.event.notifications.dto.NotificationRequestEvent;
 import com.khetisetu.event.notifications.model.Notification;
 import com.khetisetu.event.notifications.provider.NotificationProvider;
@@ -151,5 +152,47 @@ class NotificationProcessingServiceTest {
         // Assert
         verify(emailProvider, times(1)).send(eq(event), any(Notification.class));
         verify(pushProvider, never()).send(any(), any());
+    }
+
+    // ── Idempotency: the key must identify the Kafka record, not the delivery ──
+
+    private static NotificationEvent directEmail() {
+        return new NotificationEvent("EMAIL", "test@example.com", "booking_created_email_user",
+                Map.of("equipmentName", "John Deere 5050D"), "en", "khetisetu", null);
+    }
+
+    @Test
+    void directEvent_ShouldSendOnce_WhenTheSameRecordIsRedelivered() throws Exception {
+        when(notificationRepository.save(any(Notification.class))).thenAnswer(i -> i.getArguments()[0]);
+        // Redis grants the lock once for this key; the redelivery finds it taken.
+        when(valueOperations.setIfAbsent(eq("idempotency:notif:notifications-0-42"), anyString(),
+                anyLong(), any(TimeUnit.class))).thenReturn(true, false);
+
+        service.process(directEmail(), "notifications-0-42");
+        service.process(directEmail(), "notifications-0-42");
+
+        verify(emailProvider, times(1)).send(any(NotificationRequestEvent.class), any(Notification.class));
+    }
+
+    @Test
+    void directEvent_ShouldSendTwice_ForTwoDifferentRecords() throws Exception {
+        when(notificationRepository.save(any(Notification.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        service.process(directEmail(), "notifications-0-42");
+        service.process(directEmail(), "notifications-0-43");
+
+        verify(emailProvider, times(2)).send(any(NotificationRequestEvent.class), any(Notification.class));
+    }
+
+    @Test
+    void directEvent_ShouldReleaseTheLock_WhenSendingThrows() throws Exception {
+        when(notificationRepository.save(any(Notification.class))).thenAnswer(i -> i.getArguments()[0]);
+        doThrow(new RuntimeException("Brevo down"))
+                .when(emailProvider).send(any(NotificationRequestEvent.class), any(Notification.class));
+
+        assertThrows(RuntimeException.class, () -> service.process(directEmail(), "notifications-0-42"));
+
+        // Without this the container's retry would be swallowed as a "duplicate".
+        verify(redisTemplate).delete("idempotency:notif:notifications-0-42");
     }
 }
