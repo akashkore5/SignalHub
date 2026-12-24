@@ -1,0 +1,13 @@
+<h2>Payment received</h2>
+<p>Dear <strong>{{buyerName}}</strong>,</p>
+<p>Your payment of <strong>&#8377;{{totalAmount}}</strong> for order <strong>{{orderId}}</strong> has been received. The seller is now preparing it.</p>
+<table class="details">
+  <tr><td class="label">Paid</td><td class="value">&#8377;{{totalAmount}}</td></tr>
+  <tr><td class="label">Method</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">Reference</td><td class="value">{{transactionId}}</td></tr>
+  <tr><td class="label">Order ID</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>Keep this email as your receipt.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{orderUrl}}">View order</a>
+</div>

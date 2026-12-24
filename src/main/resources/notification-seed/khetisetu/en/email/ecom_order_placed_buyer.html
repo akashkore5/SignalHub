@@ -1,0 +1,18 @@
+<h2>Thank you for your order</h2>
+<p>Dear <strong>{{buyerName}}</strong>,</p>
+<p>We have received your order and the seller has been told. Here is what you ordered.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">Items</td><td class="value">&#8377;{{subtotal}}</td></tr>
+  <tr><td class="label">Delivery</td><td class="value">&#8377;{{deliveryCharge}}</td></tr>
+  <tr><td class="label">Total</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">Payment</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">Deliver to</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">Expected by</td><td class="value">{{estimatedDelivery}}</td></tr>
+  <tr><td class="label">Order ID</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">Placed on</td><td class="value">{{orderDate}}</td></tr>
+</table>
+<p>We will email you again when it is on its way.</p>
+<div class="buttons">
+  <a class="button" href="{{orderUrl}}">View order</a>
+</div>

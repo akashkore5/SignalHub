@@ -4,5 +4,11 @@
   "equipment_booking_status": "{{equipmentName}} booking is {{status}}",
   "job_booking_created_employer": "{{userName}} wants to work on {{jobTitle}}",
   "job_booking_created_worker": "Your request for {{jobTitle}} is sent",
-  "job_booking_status": "{{jobTitle}} booking is {{status}}"
+  "job_booking_status": "{{jobTitle}} booking is {{status}}",
+  "ecom_order_placed_buyer": "Order {{orderId}} placed: {{itemCount}} item(s), ₹{{totalAmount}}",
+  "ecom_order_placed_seller": "New order {{orderId}} from {{buyerName}}, ₹{{totalAmount}}",
+  "ecom_payment_confirmed_buyer": "Payment received for order {{orderId}}",
+  "ecom_order_status_buyer": "Order {{orderId}}: {{status}}",
+  "ecom_order_cancelled_buyer": "Order {{orderId}} has been cancelled",
+  "ecom_order_refunded_buyer": "Refund issued for order {{orderId}}"
 }

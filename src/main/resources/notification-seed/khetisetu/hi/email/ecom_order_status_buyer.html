@@ -1,0 +1,11 @@
+<h2>{{status}}</h2>
+<p>प्रिय <strong>{{buyerName}}</strong>,</p>
+<p>आपके ऑर्डर <strong>{{orderId}}</strong> की स्थिति अब <strong>{{status}}</strong> है।</p>
+<table class="details">
+  <tr><td class="label">ऑर्डर आईडी</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">स्थिति</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">अनुमानित डिलीवरी</td><td class="value">{{estimatedDelivery}}</td></tr>
+</table>
+<div class="buttons">
+  <a class="button" href="{{trackingUrl}}">ऑर्डर ट्रैक करें</a>
+</div>

@@ -1,0 +1,11 @@
+<h2>Refund issued</h2>
+<p>Dear <strong>{{buyerName}}</strong>,</p>
+<p>We have issued a refund of <strong>&#8377;{{refundAmount}}</strong> for order <strong>{{orderId}}</strong> to your original payment method. Refunds usually show up within 5 to 7 working days, depending on your bank.</p>
+<table class="details">
+  <tr><td class="label">Refund</td><td class="value">&#8377;{{refundAmount}}</td></tr>
+  <tr><td class="label">Paid via</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">Order ID</td><td class="value">{{orderId}}</td></tr>
+</table>
+<div class="buttons">
+  <a class="button secondary" href="{{orderUrl}}">View order</a>
+</div>

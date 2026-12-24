@@ -1,0 +1,14 @@
+<h2>आपके लिए नया ऑर्डर आया है</h2>
+<p>प्रिय <strong>{{sellerName}}</strong>,</p>
+<p><strong>{{buyerName}}</strong> ने खेतीसेतु पर आपसे ऑर्डर किया है।</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">ऑर्डर कुल</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">भुगतान</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">डिलीवरी पता</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">ऑर्डर आईडी</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>कृपया सामान पैक करें और रवाना होते ही ऑर्डर की स्थिति अपडेट करें, ताकि खरीदार को पता रहे।</p>
+<div class="buttons">
+  <a class="button" href="{{ordersUrl}}">मेरे ऑर्डर खोलें</a>
+</div>

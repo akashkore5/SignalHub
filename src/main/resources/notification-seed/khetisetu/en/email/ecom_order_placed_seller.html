@@ -1,0 +1,14 @@
+<h2>You have a new order</h2>
+<p>Dear <strong>{{sellerName}}</strong>,</p>
+<p><strong>{{buyerName}}</strong> has placed an order with you on KhetiSetu.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">Order total</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">Payment</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">Deliver to</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">Order ID</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>Please pack it and update the order status once it is on its way, so the buyer knows what to expect.</p>
+<div class="buttons">
+  <a class="button" href="{{ordersUrl}}">Open my orders</a>
+</div>

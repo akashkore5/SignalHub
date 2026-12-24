@@ -1,0 +1,12 @@
+<h2>Order cancelled</h2>
+<p>Dear <strong>{{buyerName}}</strong>,</p>
+<p>Your order <strong>{{orderId}}</strong> has been cancelled{{reasonLine}}.</p>
+<p>{{refundLine}}</p>
+<table class="details">
+  <tr><td class="label">Order ID</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">Order total</td><td class="value">&#8377;{{totalAmount}}</td></tr>
+</table>
+<p>If you did not ask for this, reply to this email and we will look into it.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{orderUrl}}">View order</a>
+</div>

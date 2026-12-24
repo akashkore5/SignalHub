@@ -1,0 +1,13 @@
+<h2>भुगतान मिल गया</h2>
+<p>प्रिय <strong>{{buyerName}}</strong>,</p>
+<p>ऑर्डर <strong>{{orderId}}</strong> के लिए आपका <strong>&#8377;{{totalAmount}}</strong> का भुगतान मिल गया है। विक्रेता अब इसे तैयार कर रहा है।</p>
+<table class="details">
+  <tr><td class="label">भुगतान</td><td class="value">&#8377;{{totalAmount}}</td></tr>
+  <tr><td class="label">तरीका</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">संदर्भ</td><td class="value">{{transactionId}}</td></tr>
+  <tr><td class="label">ऑर्डर आईडी</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>इस ईमेल को अपनी रसीद के रूप में रखें।</p>
+<div class="buttons">
+  <a class="button secondary" href="{{orderUrl}}">ऑर्डर देखें</a>
+</div>

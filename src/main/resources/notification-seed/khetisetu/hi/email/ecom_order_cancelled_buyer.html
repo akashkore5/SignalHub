@@ -1,0 +1,12 @@
+<h2>ऑर्डर रद्द</h2>
+<p>प्रिय <strong>{{buyerName}}</strong>,</p>
+<p>आपका ऑर्डर <strong>{{orderId}}</strong> रद्द कर दिया गया है{{reasonLine}}।</p>
+<p>{{refundLine}}</p>
+<table class="details">
+  <tr><td class="label">ऑर्डर आईडी</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">ऑर्डर कुल</td><td class="value">&#8377;{{totalAmount}}</td></tr>
+</table>
+<p>अगर आपने यह रद्द नहीं कराया है, तो इस ईमेल का जवाब दें, हम देखेंगे।</p>
+<div class="buttons">
+  <a class="button secondary" href="{{orderUrl}}">ऑर्डर देखें</a>
+</div>
