@@ -13,12 +13,13 @@ import java.io.IOException;
 
 /**
  * Simple API key authentication filter for internal service-to-service communication.
- * Protects all /api/v1/** and /api/agent/admin/** endpoints with an X-API-Key header check.
+ * Protects every /api/v1/** and /api/agent/** endpoint with an X-API-Key header check; the
+ * only exception is GET /api/agent/health, which carries no data and is used by uptime probes.
  *
- * <p>This allows the main khetisetu backend (and the admin dashboard) to call event service
- * APIs securely without a full OAuth/JWT setup. /api/agent/admin/** is kept separate from the
- * rest of /api/agent/** (chat, health, knowledge base), which stays open for the existing
- * public chat console.</p>
+ * <p>Callers are services, never browsers: the khetisetu backend attaches the key server-side
+ * and gates the admin console behind its own JWT (/api/admin/agent/**). Until 2026-12-27
+ * chat, query, conversations and the knowledge base (POST/DELETE) were open on the public
+ * hostname, so anyone could spend the LLM quota or edit the RAG corpus.</p>
  */
 @Component
 @Slf4j
@@ -52,8 +53,8 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
 
         boolean isV1 = requestPath.startsWith("/api/v1/");
         boolean isAgentAdmin = requestPath.startsWith("/api/agent/admin/");
-
-        if (isV1 || isAgentAdmin) {
+        boolean isAgent = requestPath.startsWith("/api/agent/") && !requestPath.equals("/api/agent/health");
+        if (isV1 || isAgentAdmin || isAgent) {
             String providedKey = request.getHeader(API_KEY_HEADER);
             String expectedKey = isAgentAdmin ? agentAdminKey : internalApiKey;
 
