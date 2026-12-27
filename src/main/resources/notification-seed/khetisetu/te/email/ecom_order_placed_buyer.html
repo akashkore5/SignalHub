@@ -1,0 +1,18 @@
+<h2>మీ ఆర్డర్‌కు ధన్యవాదాలు</h2>
+<p>ప్రియమైన <strong>{{buyerName}}</strong>,</p>
+<p>మీ ఆర్డర్ మాకు అందింది, విక్రేతకు తెలియజేశాం. మీరు ఆర్డర్ చేసినవి ఇవే.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">వస్తువులు</td><td class="value">&#8377;{{subtotal}}</td></tr>
+  <tr><td class="label">డెలివరీ</td><td class="value">&#8377;{{deliveryCharge}}</td></tr>
+  <tr><td class="label">మొత్తం</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">చెల్లింపు</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">చిరునామా</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">అంచనా తేదీ</td><td class="value">{{estimatedDelivery}}</td></tr>
+  <tr><td class="label">ఆర్డర్ ఐడి</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">ఆర్డర్ తేదీ</td><td class="value">{{orderDate}}</td></tr>
+</table>
+<p>అది బయలుదేరగానే మళ్లీ ఇమెయిల్ చేస్తాం.</p>
+<div class="buttons">
+  <a class="button" href="{{orderUrl}}">ఆర్డర్ చూడండి</a>
+</div>

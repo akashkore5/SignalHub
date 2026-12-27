@@ -1,0 +1,14 @@
+<h2>உங்களுக்கு புதிய ஆர்டர் வந்துள்ளது</h2>
+<p>அன்புள்ள <strong>{{sellerName}}</strong>,</p>
+<p><strong>{{buyerName}}</strong> அவர்கள் கேதிசேதுவில் உங்களிடம் ஆர்டர் செய்துள்ளார்கள்.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">ஆர்டர் மொத்தம்</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">கட்டணம்</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">முகவரி</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">ஆர்டர் ஐடி</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>தயவுசெய்து பேக் செய்து, அனுப்பியதும் ஆர்டர் நிலையை புதுப்பியுங்கள்; வாங்குபவருக்குத் தெரியும்.</p>
+<div class="buttons">
+  <a class="button" href="{{ordersUrl}}">என் ஆர்டர்கள்</a>
+</div>

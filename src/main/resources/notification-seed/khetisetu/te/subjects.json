@@ -4,5 +4,11 @@
   "equipment_booking_status": "{{equipmentName}} బుకింగ్ ఇప్పుడు {{status}}",
   "job_booking_created_employer": "{{userName}} {{jobTitle}} పనిలో పని చేయాలనుకుంటున్నారు",
   "job_booking_created_worker": "{{jobTitle}} కోసం మీ అభ్యర్థన పంపబడింది",
-  "job_booking_status": "{{jobTitle}} బుకింగ్ ఇప్పుడు {{status}}"
+  "job_booking_status": "{{jobTitle}} బుకింగ్ ఇప్పుడు {{status}}",
+  "ecom_order_placed_buyer": "ఆర్డర్ {{orderId}} అందింది: {{itemCount}} వస్తువు, ₹{{totalAmount}}",
+  "ecom_order_placed_seller": "{{buyerName}} నుండి కొత్త ఆర్డర్ {{orderId}}, ₹{{totalAmount}}",
+  "ecom_payment_confirmed_buyer": "ఆర్డర్ {{orderId}} చెల్లింపు అందింది",
+  "ecom_order_status_buyer": "ఆర్డర్ {{orderId}}: {{status}}",
+  "ecom_order_cancelled_buyer": "ఆర్డర్ {{orderId}} రద్దు చేయబడింది",
+  "ecom_order_refunded_buyer": "ఆర్డర్ {{orderId}} రీఫండ్ జారీ చేయబడింది"
 }

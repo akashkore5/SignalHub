@@ -4,5 +4,11 @@
   "equipment_booking_status": "{{equipmentName}} முன்பதிவு இப்போது {{status}}",
   "job_booking_created_employer": "{{userName}} {{jobTitle}} வேலையில் பணியாற்ற விரும்புகிறார்",
   "job_booking_created_worker": "{{jobTitle}}-க்கான உங்கள் கோரிக்கை அனுப்பப்பட்டது",
-  "job_booking_status": "{{jobTitle}} முன்பதிவு இப்போது {{status}}"
+  "job_booking_status": "{{jobTitle}} முன்பதிவு இப்போது {{status}}",
+  "ecom_order_placed_buyer": "ஆர்டர் {{orderId}} பெறப்பட்டது: {{itemCount}} பொருள், ₹{{totalAmount}}",
+  "ecom_order_placed_seller": "{{buyerName}} இடமிருந்து புதிய ஆர்டர் {{orderId}}, ₹{{totalAmount}}",
+  "ecom_payment_confirmed_buyer": "ஆர்டர் {{orderId}} கட்டணம் பெறப்பட்டது",
+  "ecom_order_status_buyer": "ஆர்டர் {{orderId}}: {{status}}",
+  "ecom_order_cancelled_buyer": "ஆர்டர் {{orderId}} ரத்து செய்யப்பட்டது",
+  "ecom_order_refunded_buyer": "ஆர்டர் {{orderId}} பணம் திரும்ப அளிக்கப்பட்டது"
 }

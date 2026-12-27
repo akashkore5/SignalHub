@@ -1,0 +1,18 @@
+<h2>तुमच्या ऑर्डरसाठी धन्यवाद</h2>
+<p>प्रिय <strong>{{buyerName}}</strong>,</p>
+<p>तुमची ऑर्डर आम्हाला मिळाली असून विक्रेत्याला कळवले आहे. तुम्ही काय मागवले ते खाली आहे.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">वस्तू</td><td class="value">&#8377;{{subtotal}}</td></tr>
+  <tr><td class="label">डिलिव्हरी</td><td class="value">&#8377;{{deliveryCharge}}</td></tr>
+  <tr><td class="label">एकूण</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">पेमेंट</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">पत्ता</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">अपेक्षित तारीख</td><td class="value">{{estimatedDelivery}}</td></tr>
+  <tr><td class="label">ऑर्डर आयडी</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">दिलेली तारीख</td><td class="value">{{orderDate}}</td></tr>
+</table>
+<p>ऑर्डर रवाना झाल्यावर आम्ही पुन्हा ईमेल करू.</p>
+<div class="buttons">
+  <a class="button" href="{{orderUrl}}">ऑर्डर पाहा</a>
+</div>

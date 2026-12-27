@@ -1,0 +1,18 @@
+<h2>உங்கள் ஆர்டருக்கு நன்றி</h2>
+<p>அன்புள்ள <strong>{{buyerName}}</strong>,</p>
+<p>உங்கள் ஆர்டர் எங்களுக்குக் கிடைத்தது, விற்பனையாளருக்குத் தெரிவிக்கப்பட்டது. நீங்கள் ஆர்டர் செய்தவை இதோ.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">பொருட்கள்</td><td class="value">&#8377;{{subtotal}}</td></tr>
+  <tr><td class="label">டெலிவரி</td><td class="value">&#8377;{{deliveryCharge}}</td></tr>
+  <tr><td class="label">மொத்தம்</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">கட்டணம்</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">முகவரி</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">எதிர்பார்க்கும் தேதி</td><td class="value">{{estimatedDelivery}}</td></tr>
+  <tr><td class="label">ஆர்டர் ஐடி</td><td class="value">{{orderId}}</td></tr>
+  <tr><td class="label">ஆர்டர் தேதி</td><td class="value">{{orderDate}}</td></tr>
+</table>
+<p>அது புறப்பட்டதும் மீண்டும் மின்னஞ்சல் அனுப்புவோம்.</p>
+<div class="buttons">
+  <a class="button" href="{{orderUrl}}">ஆர்டரைப் பார்க்க</a>
+</div>

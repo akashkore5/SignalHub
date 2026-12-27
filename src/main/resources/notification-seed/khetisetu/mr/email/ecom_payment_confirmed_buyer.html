@@ -1,0 +1,13 @@
+<h2>पेमेंट मिळाले</h2>
+<p>प्रिय <strong>{{buyerName}}</strong>,</p>
+<p>ऑर्डर <strong>{{orderId}}</strong> साठी तुमचे <strong>&#8377;{{totalAmount}}</strong> चे पेमेंट मिळाले आहे. विक्रेता आता ती तयार करत आहे.</p>
+<table class="details">
+  <tr><td class="label">भरलेले</td><td class="value">&#8377;{{totalAmount}}</td></tr>
+  <tr><td class="label">पद्धत</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">संदर्भ</td><td class="value">{{transactionId}}</td></tr>
+  <tr><td class="label">ऑर्डर आयडी</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>हा ईमेल पावती म्हणून जपून ठेवा.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{orderUrl}}">ऑर्डर पाहा</a>
+</div>

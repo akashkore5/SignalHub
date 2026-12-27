@@ -1,0 +1,14 @@
+<h2>మీకు కొత్త ఆర్డర్ వచ్చింది</h2>
+<p>ప్రియమైన <strong>{{sellerName}}</strong>,</p>
+<p><strong>{{buyerName}}</strong> ఖేతీసేతులో మీ వద్ద ఆర్డర్ చేశారు.</p>
+<table class="details">
+  {{{itemsHtml}}}
+  <tr><td class="label">ఆర్డర్ మొత్తం</td><td class="value"><strong>&#8377;{{totalAmount}}</strong></td></tr>
+  <tr><td class="label">చెల్లింపు</td><td class="value">{{paymentMethod}}</td></tr>
+  <tr><td class="label">చిరునామా</td><td class="value">{{deliveryAddress}}</td></tr>
+  <tr><td class="label">ఆర్డర్ ఐడి</td><td class="value">{{orderId}}</td></tr>
+</table>
+<p>దయచేసి ప్యాక్ చేసి, పంపిన తర్వాత ఆర్డర్ స్థితిని అప్‌డేట్ చేయండి; కొనుగోలుదారుకు తెలుస్తుంది.</p>
+<div class="buttons">
+  <a class="button" href="{{ordersUrl}}">నా ఆర్డర్లు</a>
+</div>
