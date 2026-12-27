@@ -243,6 +243,25 @@ public class KafkaConsumerConfig {
         return factory;
     }
 
+    // DEAD LETTERS: raw bytes, so nothing here can fail to deserialize. Errors (a Mongo write
+    // failing) are logged and skipped after retries, never sent back to the DLQ.
+    @Bean
+    public ConcurrentKafkaListenerContainerFactory<byte[], byte[]> deadLetterFactory() {
+        Map<String, Object> props = baseProps("dlq-ingest");
+        var consumerFactory = new DefaultKafkaConsumerFactory<byte[], byte[]>(props,
+                new org.apache.kafka.common.serialization.ByteArrayDeserializer(),
+                new org.apache.kafka.common.serialization.ByteArrayDeserializer());
+        if (meterRegistry != null) {
+            consumerFactory.addListener(new MicrometerConsumerListener<>(meterRegistry));
+        }
+        var factory = new ConcurrentKafkaListenerContainerFactory<byte[], byte[]>();
+        factory.setConsumerFactory(consumerFactory);
+        factory.setConcurrency(1);
+        factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.RECORD);
+        factory.setCommonErrorHandler(skipAfterRetries("dead letter"));
+        return factory;
+    }
+
     private Map<String, Object> baseProps(String groupId) {
         Map<String, Object> props = new HashMap<>();
         props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
