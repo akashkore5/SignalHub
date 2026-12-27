@@ -89,4 +89,19 @@ public class KafkaTopicConfig {
                 .replicas(topicReplicas)
                 .build();
     }
+
+    /**
+     * Dead-letter topic shared by every consumer in this service (and by the
+     * khetisetu backend). It is declared here because the broker runs with
+     * auto-create off: before this bean existed, DlqHandler published to a topic
+     * nobody had created, the async send failed after the record was already
+     * acked, and the notification was gone with one log line.
+     */
+    @Bean
+    public NewTopic notificationDlqTopic() {
+        return TopicBuilder.name("notification-dlq")
+                .partitions(topicPartitions)
+                .replicas(topicReplicas)
+                .build();
+    }
 }
