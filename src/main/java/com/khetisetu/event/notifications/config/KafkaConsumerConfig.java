@@ -80,8 +80,12 @@ public class KafkaConsumerConfig {
         var bytesOrString = new org.springframework.kafka.support.serializer.DelegatingByTypeSerializer(Map.of(
                 byte[].class, new org.apache.kafka.common.serialization.ByteArraySerializer(),
                 Object.class, new StringSerializer()), true);
-        dlq = new org.springframework.kafka.core.KafkaTemplate<>(
-                new org.springframework.kafka.core.DefaultKafkaProducerFactory<>(props, bytesOrString, bytesOrJson));
+        var factory = new org.springframework.kafka.core.DefaultKafkaProducerFactory<Object, Object>(props, bytesOrString, bytesOrJson);
+        if (meterRegistry != null) {
+            // kafka_producer_topic_record_send_total{topic="notification-dlq"} for Prometheus
+            factory.addListener(new org.springframework.kafka.core.MicrometerProducerListener<>(meterRegistry));
+        }
+        dlq = new org.springframework.kafka.core.KafkaTemplate<>(factory);
         return dlq;
     }
 
