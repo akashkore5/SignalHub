@@ -2,11 +2,12 @@
 package com.khetisetu.event.notifications.config;
 
 import com.khetisetu.event.logs.dto.LogEvent;
-import com.khetisetu.event.notifications.consumer.DlqHandler;
 import com.khetisetu.event.notifications.dto.NotificationEvent;
 import com.khetisetu.event.notifications.dto.NotificationRequestEvent;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.apache.kafka.common.serialization.StringSerializer;
+import org.springframework.kafka.support.serializer.JsonSerializer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +17,14 @@ import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.listener.ContainerProperties;
+import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
 import org.springframework.kafka.listener.DefaultErrorHandler;
+import org.springframework.kafka.core.KafkaOperations;
+import org.springframework.kafka.core.MicrometerConsumerListener;
+import org.springframework.kafka.support.serializer.DeserializationException;
+import org.apache.kafka.common.TopicPartition;
+import org.springframework.beans.factory.ObjectProvider;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.kafka.support.serializer.ErrorHandlingDeserializer;
 import org.springframework.kafka.support.serializer.JsonDeserializer;
 import org.springframework.util.backoff.FixedBackOff;
@@ -40,10 +48,71 @@ public class KafkaConsumerConfig {
     @Value("${kafka.sasl-mechanism:SCRAM-SHA-256}")
     private String saslMechanism;
 
-    private final com.khetisetu.event.config.KafkaSslConfig kafkaSslConfig;
+        private final com.khetisetu.event.config.KafkaSslConfig kafkaSslConfig;
+    private KafkaOperations<Object, Object> dlq;
+    private final MeterRegistry meterRegistry; // null when no registry (tests without actuator)
 
-    public KafkaConsumerConfig(com.khetisetu.event.config.KafkaSslConfig kafkaSslConfig) {
+    public KafkaConsumerConfig(com.khetisetu.event.config.KafkaSslConfig kafkaSslConfig,
+                               ObjectProvider<MeterRegistry> meterRegistry) {
         this.kafkaSslConfig = kafkaSslConfig;
+        this.meterRegistry = meterRegistry.getIfAvailable();
+    }
+
+    /**
+     * Template used only by the dead-letter recoverer. Not a Spring bean on
+     * purpose: a second KafkaTemplate bean makes Boot's auto-configured
+     * KafkaTemplate&lt;String,Object&gt; back off and every service that injects it
+     * fails to start. A record that failed to deserialize arrives as its
+     * original bytes, one that failed in the listener as the deserialized
+     * object, so serializers are chosen by value type.
+     */
+    private KafkaOperations<Object, Object> dlqTemplate() {
+        if (dlq != null) return dlq;
+        Map<String, Object> props = new HashMap<>();
+        props.put(org.apache.kafka.clients.producer.ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        props.put(org.apache.kafka.clients.producer.ProducerConfig.ACKS_CONFIG, "all");
+        props.put(org.apache.kafka.clients.producer.ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, 30_000);
+        props.put(org.apache.kafka.clients.producer.ProducerConfig.MAX_BLOCK_MS_CONFIG, 10_000);
+        props.putAll(kafkaSslConfig.securityProps());
+        var bytesOrJson = new org.springframework.kafka.support.serializer.DelegatingByTypeSerializer(Map.of(
+                byte[].class, new org.apache.kafka.common.serialization.ByteArraySerializer(),
+                Object.class, new JsonSerializer<>()), true);
+        var bytesOrString = new org.springframework.kafka.support.serializer.DelegatingByTypeSerializer(Map.of(
+                byte[].class, new org.apache.kafka.common.serialization.ByteArraySerializer(),
+                Object.class, new StringSerializer()), true);
+        dlq = new org.springframework.kafka.core.KafkaTemplate<>(
+                new org.springframework.kafka.core.DefaultKafkaProducerFactory<>(props, bytesOrString, bytesOrJson));
+        return dlq;
+    }
+
+    /** Consumer factory with Micrometer client metrics (records-lag-max etc.) when a registry exists. */
+    private <T> DefaultKafkaConsumerFactory<String, T> consumerFactory(String groupId, Deserializer<T> valueDeserializer) {
+        var factory = new DefaultKafkaConsumerFactory<>(baseProps(groupId), new StringDeserializer(), valueDeserializer);
+        if (meterRegistry != null) {
+            factory.addListener(new MicrometerConsumerListener<>(meterRegistry));
+        }
+        return factory;
+    }
+
+    /**
+     * Retry a failing record three times a second apart, then publish it to
+     * notification-dlq and move on. Replaces both the old "log and drop" handler
+     * and DlqHandler: the recoverer waits for the dead-letter send to be
+     * acknowledged (default 30 s), so a DLQ that cannot be written keeps the
+     * record on the source partition instead of losing it. A record that cannot
+     * be deserialized is sent straight to the DLQ as its original bytes.
+     */
+    private DefaultErrorHandler deadLetterAfterRetries(String what) {
+        var log = LoggerFactory.getLogger(KafkaConsumerConfig.class);
+        var publish = new DeadLetterPublishingRecoverer(dlqTemplate(),
+                (record, ex) -> new TopicPartition("notification-dlq", -1));
+        var handler = new DefaultErrorHandler((record, ex) -> {
+            log.error("Dead-lettering {} at {}-{}@{}: {}", what, record.topic(), record.partition(), record.offset(),
+                    ex.getMessage());
+            publish.accept(record, ex);
+        }, new FixedBackOff(1000L, 3));
+        handler.addNotRetryableExceptions(DeserializationException.class);
+        return handler;
     }
 
     /**
@@ -80,12 +149,7 @@ public class KafkaConsumerConfig {
     // DIRECT: NotificationEvent
     @Bean
     public ConsumerFactory<String, NotificationEvent> directConsumerFactory() {
-        Map<String, Object> props = baseProps("notification-event-group");
-        return new DefaultKafkaConsumerFactory<>(
-                props,
-                new StringDeserializer(),
-                safeJson(NotificationEvent.class)
-        );
+        return consumerFactory("notification-event-group", safeJson(NotificationEvent.class));
     }
 
     @Bean
@@ -94,29 +158,23 @@ public class KafkaConsumerConfig {
         factory.setConsumerFactory(directConsumerFactory());
         factory.setConcurrency(3);
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
-        factory.setCommonErrorHandler(skipAfterRetries("notification event"));
+        factory.setCommonErrorHandler(deadLetterAfterRetries("notification event"));
         return factory;
     }
 
     // RULE-BASED: NotificationRequestEvent
     @Bean
     public ConsumerFactory<String, NotificationRequestEvent> ruleConsumerFactory() {
-        Map<String, Object> props = baseProps("delivery-group");
-        return new DefaultKafkaConsumerFactory<>(
-                props,
-                new StringDeserializer(),
-                safeJson(NotificationRequestEvent.class)
-        );
+        return consumerFactory("delivery-group", safeJson(NotificationRequestEvent.class));
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, NotificationRequestEvent> ruleFactory(
-            DlqHandler dlqHandler) {
+    public ConcurrentKafkaListenerContainerFactory<String, NotificationRequestEvent> ruleFactory() {
         var factory = new ConcurrentKafkaListenerContainerFactory<String, NotificationRequestEvent>();
         factory.setConsumerFactory(ruleConsumerFactory());
         factory.setConcurrency(6);
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
-        factory.setCommonErrorHandler(dlqHandler);
+        factory.setCommonErrorHandler(deadLetterAfterRetries("notification request"));
         return factory;
     }
 
@@ -126,11 +184,11 @@ public class KafkaConsumerConfig {
         Map<String, Object> props = baseProps("analytics-group");
         props.put(JsonDeserializer.TRUSTED_PACKAGES, "*");
         props.put(JsonDeserializer.USE_TYPE_INFO_HEADERS, false);
-        return new DefaultKafkaConsumerFactory<>(
-                props,
-                new StringDeserializer(),
-                safeJson(Object.class)
-        );
+        var factory = new DefaultKafkaConsumerFactory<String, Object>(props, new StringDeserializer(), safeJson(Object.class));
+        if (meterRegistry != null) {
+            factory.addListener(new MicrometerConsumerListener<>(meterRegistry));
+        }
+        return factory;
     }
 
     @Bean
@@ -145,12 +203,7 @@ public class KafkaConsumerConfig {
     // LOG EVENTS: LogEvent from main backend
     @Bean
     public ConsumerFactory<String, LogEvent> logConsumerFactory() {
-        Map<String, Object> props = baseProps("log-consumer-group");
-        return new DefaultKafkaConsumerFactory<>(
-                props,
-                new StringDeserializer(),
-                safeJson(LogEvent.class)
-        );
+        return consumerFactory("log-consumer-group", safeJson(LogEvent.class));
     }
 
     @Bean
@@ -159,7 +212,7 @@ public class KafkaConsumerConfig {
         factory.setConsumerFactory(logConsumerFactory());
         factory.setConcurrency(2);
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
-        factory.setCommonErrorHandler(skipAfterRetries("log event"));
+        factory.setCommonErrorHandler(deadLetterAfterRetries("log event"));
         return factory;
     }
 
