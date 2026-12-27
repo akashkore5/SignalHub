@@ -81,12 +81,39 @@ class ApiKeyAuthFilterTest {
     }
 
     @Test
-    void nonAdminPathIsUnaffectedByApiKeyCheck() throws Exception {
+    void healthIsTheOnlyOpenAgentPath() throws Exception {
         withKeys();
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURI()).thenReturn("/api/agent/health");
         // No X-API-Key header stubbed at all - this path isn't gated, so the filter must
         // never even ask for one.
+
+        filter.doFilterInternal(request, response, filterChain);
+
+        verify(filterChain).doFilter(request, response);
+        verify(response, never()).setStatus(anyInt());
+    }
+
+    @Test
+    void chatWithoutKeyIsRejected() throws Exception {
+        withKeys();
+        when(request.getMethod()).thenReturn("POST");
+        when(request.getRequestURI()).thenReturn("/api/agent/chat");
+        when(request.getHeader("X-API-Key")).thenReturn(null);
+        when(response.getWriter()).thenReturn(writer);
+
+        filter.doFilterInternal(request, response, filterChain);
+
+        verify(response).setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        verify(filterChain, never()).doFilter(request, response);
+    }
+
+    @Test
+    void knowledgeWriteWithInternalKeyPassesThrough() throws Exception {
+        withKeys();
+        when(request.getMethod()).thenReturn("DELETE");
+        when(request.getRequestURI()).thenReturn("/api/agent/knowledge/abc");
+        when(request.getHeader("X-API-Key")).thenReturn("test-internal-key");
 
         filter.doFilterInternal(request, response, filterChain);
 
