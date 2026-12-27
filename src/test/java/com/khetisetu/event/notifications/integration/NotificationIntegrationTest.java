@@ -45,6 +45,9 @@ class NotificationIntegrationTest {
     @Autowired
     private org.springframework.kafka.test.EmbeddedKafkaBroker embeddedKafka;
 
+    @Autowired
+    private com.khetisetu.event.notifications.deadletter.DeadLetterRepository deadLetters;
+
     private KafkaTemplate<String, String> rawTemplate;
 
     @org.junit.jupiter.api.BeforeEach
@@ -153,5 +156,15 @@ class NotificationIntegrationTest {
             // Spring's recoverer stamps where it came from and why
             org.assertj.core.api.Assertions.assertThat(dead.headers().lastHeader("kafka_dlt-original-topic")).isNotNull();
         }
+        // and the dead-letter ingester parks it (unreadable = never replayable) for a human
+        org.awaitility.Awaitility.await().atMost(java.time.Duration.ofSeconds(30)).untilAsserted(() -> {
+            var parked = deadLetters.findByStatusOrderByCreatedAtDesc(
+                    com.khetisetu.event.notifications.deadletter.DeadLetterRecord.PARKED,
+                    org.springframework.data.domain.PageRequest.of(0, 10)).getContent();
+            org.assertj.core.api.Assertions.assertThat(parked).isNotEmpty();
+            org.assertj.core.api.Assertions.assertThat(parked.get(0).getOriginalTopic()).isEqualTo("notification-requests");
+            org.assertj.core.api.Assertions.assertThat(new String(parked.get(0).getValue())).isEqualTo("not json at all");
+            org.assertj.core.api.Assertions.assertThat(parked.get(0).getParkedReason()).contains("deserialized");
+        });
     }
 }

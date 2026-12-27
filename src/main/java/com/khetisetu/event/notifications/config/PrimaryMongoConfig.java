@@ -18,6 +18,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableMongoRepositories(
     basePackages = {
         "com.khetisetu.event.notifications.repository",
+        "com.khetisetu.event.notifications.deadletter",
         "com.khetisetu.event.agnexus.memory",
         "com.khetisetu.event.agnexus.rag",
         "com.khetisetu.event.agnexus.registry",
