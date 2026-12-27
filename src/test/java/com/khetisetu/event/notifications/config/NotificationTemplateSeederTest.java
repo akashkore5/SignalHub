@@ -24,11 +24,9 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class NotificationTemplateSeederTest {
-    // 102 = every template in templates.json x six languages (66 before the
-    // six marketplace order emails of 2026-12-27).
 
-    /** 1 layout + 6 emails + 4 SMS, in 6 languages. */
-    private static final int ALL_SEED_TEMPLATES = 11 * 6;
+    /** 1 layout + 12 emails + 4 SMS, in 6 languages (the six marketplace order emails joined on 2026-12-27). */
+    private static final int ALL_SEED_TEMPLATES = 17 * 6;
 
     @Mock
     private NotificationTemplateRepository repository;
