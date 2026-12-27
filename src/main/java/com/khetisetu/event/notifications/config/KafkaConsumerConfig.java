@@ -116,6 +116,11 @@ public class KafkaConsumerConfig {
             publish.accept(record, ex);
         }, new FixedBackOff(1000L, 3));
         handler.addNotRetryableExceptions(DeserializationException.class);
+        // These containers ack MANUAL_IMMEDIATE, and the error handler only commits a
+        // recovered record's offset when told to. Without this the dead-lettered record
+        // stayed uncommitted (seen live: delivery-group p2 offset "-", lag 1 after the
+        // first DLQ) and a restart would consume and dead-letter it again.
+        handler.setCommitRecovered(true);
         return handler;
     }
 
