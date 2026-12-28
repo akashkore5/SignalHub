@@ -11,6 +11,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main          # the test job is the PR check; deploy runs on push only
   workflow_dispatch: {}   # manual "deploy now" button in the Actions tab
 
 permissions:
@@ -43,6 +46,7 @@ jobs:
     name: Deploy to Contabo
     needs: test
     runs-on: ubuntu-latest
+    if: github.event_name == 'push'
     steps:
       - name: SSH deploy
         uses: appleboy/ssh-action@v1.2.0
