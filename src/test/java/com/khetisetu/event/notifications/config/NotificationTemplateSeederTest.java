@@ -25,8 +25,8 @@ import static org.mockito.Mockito.*;
 @MockitoSettings(strictness = Strictness.LENIENT)
 class NotificationTemplateSeederTest {
 
-    /** 1 layout + 6 emails + 4 SMS, in 6 languages. */
-    private static final int ALL_SEED_TEMPLATES = 11 * 6;
+    /** 1 layout + 19 emails + 4 SMS, in 6 languages. */
+    private static final int ALL_SEED_TEMPLATES = 24 * 6;
 
     @Mock
     private NotificationTemplateRepository repository;

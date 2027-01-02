@@ -1,0 +1,18 @@
+<h2>Application sent</h2>
+<p>Dear <strong>{{workerName}}</strong>,</p>
+<p>Your application for <strong>{{title}}</strong> has been sent to <strong>{{employerName}}</strong>.</p>
+<table class="details">
+  <tr><td class="label">Job</td><td class="value">{{title}}</td></tr>
+  <tr><td class="label">Employer</td><td class="value">{{employerName}}</td></tr>
+  <tr><td class="label">Daily hours</td><td class="value">{{dailyStartTime}} &ndash; {{dailyEndTime}}</td></tr>
+  <tr><td class="label">Village</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">PIN code</td><td class="value">{{pincode}}</td></tr>
+  <tr><td class="label">Description</td><td class="value">{{description}}</td></tr>
+  <tr><td class="label">Status</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">Application ID</td><td class="value">{{applicationId}}</td></tr>
+  <tr><td class="label">Job ID</td><td class="value">{{jobId}}</td></tr>
+</table>
+<p>We will let you know as soon as they respond.</p>
+<div class="buttons">
+  <a class="button secondary" href="{{notificationUrl}}">View application</a>
+</div>

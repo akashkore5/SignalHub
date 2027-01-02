@@ -1,0 +1,20 @@
+<h2>புதிய விண்ணப்பம்</h2>
+<p>அன்புள்ள <strong>{{employerName}}</strong>,</p>
+<p><strong>{{workerName}}</strong> உங்கள் <strong>{{title}}</strong> வேலைக்கு விண்ணப்பித்துள்ளார்.</p>
+<table class="details">
+  <tr><td class="label">வேலை</td><td class="value">{{title}}</td></tr>
+  <tr><td class="label">தொழிலாளி</td><td class="value">{{workerName}}</td></tr>
+  <tr><td class="label">நாள் நேரம்</td><td class="value">{{dailyStartTime}} &ndash; {{dailyEndTime}}</td></tr>
+  <tr><td class="label">கிராமம்</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">பின் குறியீடு</td><td class="value">{{pincode}}</td></tr>
+  <tr><td class="label">விவரம்</td><td class="value">{{description}}</td></tr>
+  <tr><td class="label">நிலை</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">விண்ணப்ப ஐடி</td><td class="value">{{applicationId}}</td></tr>
+  <tr><td class="label">வேலை ஐடி</td><td class="value">{{jobId}}</td></tr>
+</table>
+<p>இந்த விண்ணப்பத்தை ஏற்கவோ நிராகரிக்கவோ செய்யவும்.</p>
+<div class="buttons">
+  <a class="button" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/CONFIRMED/{{apiKey}}/approve">ஏற்கவும்</a>
+  <a class="button secondary" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/REJECTED/{{apiKey}}/approve">நிராகரிக்கவும்</a>
+  <a class="button secondary" href="{{notificationUrl}}">விண்ணப்பத்தைப் பார்க்க</a>
+</div>

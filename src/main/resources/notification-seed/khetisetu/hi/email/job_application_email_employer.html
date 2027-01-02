@@ -1,0 +1,20 @@
+<h2>नया आवेदन</h2>
+<p>प्रिय <strong>{{employerName}}</strong>,</p>
+<p><strong>{{workerName}}</strong> ने आपकी नौकरी <strong>{{title}}</strong> के लिए आवेदन किया है।</p>
+<table class="details">
+  <tr><td class="label">नौकरी</td><td class="value">{{title}}</td></tr>
+  <tr><td class="label">श्रमिक</td><td class="value">{{workerName}}</td></tr>
+  <tr><td class="label">दैनिक समय</td><td class="value">{{dailyStartTime}} &ndash; {{dailyEndTime}}</td></tr>
+  <tr><td class="label">गाँव</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">पिन कोड</td><td class="value">{{pincode}}</td></tr>
+  <tr><td class="label">विवरण</td><td class="value">{{description}}</td></tr>
+  <tr><td class="label">स्थिति</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">आवेदन आईडी</td><td class="value">{{applicationId}}</td></tr>
+  <tr><td class="label">नौकरी आईडी</td><td class="value">{{jobId}}</td></tr>
+</table>
+<p>कृपया इस आवेदन को स्वीकार या अस्वीकार करें।</p>
+<div class="buttons">
+  <a class="button" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/CONFIRMED/{{apiKey}}/approve">स्वीकार करें</a>
+  <a class="button secondary" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/REJECTED/{{apiKey}}/approve">अस्वीकार करें</a>
+  <a class="button secondary" href="{{notificationUrl}}">आवेदन देखें</a>
+</div>

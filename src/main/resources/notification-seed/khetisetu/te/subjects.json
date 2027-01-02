@@ -4,5 +4,18 @@
   "equipment_booking_status": "{{equipmentName}} బుకింగ్ ఇప్పుడు {{status}}",
   "job_booking_created_employer": "{{userName}} {{jobTitle}} పనిలో పని చేయాలనుకుంటున్నారు",
   "job_booking_created_worker": "{{jobTitle}} కోసం మీ అభ్యర్థన పంపబడింది",
-  "job_booking_status": "{{jobTitle}} బుకింగ్ ఇప్పుడు {{status}}"
+  "job_booking_status": "{{jobTitle}} బుకింగ్ ఇప్పుడు {{status}}",
+  "job_created_email": "మీ ఉద్యోగం {{title}} ఇప్పుడు లైవ్‌లో ఉంది",
+  "job_updated_email": "{{title}} నవీకరించబడింది",
+  "job_application_email_employer": "{{workerName}} {{title}} కు దరఖాస్తు చేశారు",
+  "job_application_email_worker": "{{title}} కోసం మీ దరఖాస్తు పంపబడింది",
+  "job_application_status_email": "{{title}} కోసం మీ దరఖాస్తు {{status}}",
+  "otp_email": "{{otp}} మీ ఖేతిసేతు కోడ్",
+  "review_created_email": "{{userName}} మీకు సమీక్ష ఇచ్చారు",
+  "review_updated_email": "మీ సమీక్ష నవీకరించబడింది",
+  "review_deleted_email": "మీ సమీక్ష తొలగించబడింది",
+  "admin_reply_received": "సహాయ బృందం మీ ప్రశ్నకు స్పందించింది",
+  "support_session_escalated": "మీ ప్రశ్న ఎస్కలేట్ చేయబడింది",
+  "contact_us_email": "సంప్రదింపు ఫారమ్: {{subject}}",
+  "contact_us_submission_email": "{{name}}, మీ సందేశం మాకు అందింది"
 }

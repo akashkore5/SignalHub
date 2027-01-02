@@ -4,5 +4,18 @@
   "equipment_booking_status": "{{equipmentName}} முன்பதிவு இப்போது {{status}}",
   "job_booking_created_employer": "{{userName}} {{jobTitle}} வேலையில் பணியாற்ற விரும்புகிறார்",
   "job_booking_created_worker": "{{jobTitle}}-க்கான உங்கள் கோரிக்கை அனுப்பப்பட்டது",
-  "job_booking_status": "{{jobTitle}} முன்பதிவு இப்போது {{status}}"
+  "job_booking_status": "{{jobTitle}} முன்பதிவு இப்போது {{status}}",
+  "job_created_email": "உங்கள் வேலை {{title}} இப்போது நேரலையில்",
+  "job_updated_email": "{{title}} புதுப்பிக்கப்பட்டது",
+  "job_application_email_employer": "{{workerName}} {{title}} க்கு விண்ணப்பித்துள்ளார்",
+  "job_application_email_worker": "{{title}} க்கான உங்கள் விண்ணப்பம் அனுப்பப்பட்டது",
+  "job_application_status_email": "{{title}} க்கான உங்கள் விண்ணப்பம் {{status}}",
+  "otp_email": "{{otp}} உங்கள் கேதிசேது குறியீடு",
+  "review_created_email": "{{userName}} உங்களுக்கு மதிப்பாய்வு அளித்துள்ளார்",
+  "review_updated_email": "உங்கள் மதிப்பாய்வு புதுப்பிக்கப்பட்டது",
+  "review_deleted_email": "உங்கள் மதிப்பாய்வு நீக்கப்பட்டது",
+  "admin_reply_received": "ஆதரவுக் குழு உங்கள் கேள்விக்குப் பதிலளித்துள்ளது",
+  "support_session_escalated": "உங்கள் கேள்வி மேல்நிலைப்படுத்தப்பட்டது",
+  "contact_us_email": "தொடர்பு படிவம்: {{subject}}",
+  "contact_us_submission_email": "{{name}}, உங்கள் செய்தி கிடைத்தது"
 }

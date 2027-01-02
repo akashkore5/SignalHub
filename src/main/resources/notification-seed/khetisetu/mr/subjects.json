@@ -4,5 +4,18 @@
   "equipment_booking_status": "{{equipmentName}} बुकिंग आता {{status}} आहे",
   "job_booking_created_employer": "{{userName}} यांना {{jobTitle}} कामावर काम करायचे आहे",
   "job_booking_created_worker": "{{jobTitle}} साठी तुमची विनंती पाठवली",
-  "job_booking_status": "{{jobTitle}} बुकिंग आता {{status}} आहे"
+  "job_booking_status": "{{jobTitle}} बुकिंग आता {{status}} आहे",
+  "job_created_email": "तुमची नोकरी {{title}} आता लाइव्ह आहे",
+  "job_updated_email": "{{title}} अपडेट करण्यात आली आहे",
+  "job_application_email_employer": "{{workerName}} यांनी {{title}} साठी अर्ज केला",
+  "job_application_email_worker": "{{title}} साठी तुमचा अर्ज पाठवला",
+  "job_application_status_email": "{{title}} साठी तुमचा अर्ज {{status}} आहे",
+  "otp_email": "{{otp}} हा तुमचा खेती सेतू कोड आहे",
+  "review_created_email": "{{userName}} यांनी तुम्हाला समीक्षा दिली",
+  "review_updated_email": "तुमची समीक्षा अपडेट झाली",
+  "review_deleted_email": "तुमची समीक्षा काढून टाकली",
+  "admin_reply_received": "सपोर्ट टीमने तुमच्या प्रश्नाचे उत्तर दिले",
+  "support_session_escalated": "तुमचा प्रश्न पुढे पाठवला",
+  "contact_us_email": "संपर्क फॉर्म: {{subject}}",
+  "contact_us_submission_email": "{{name}}, आम्हाला तुमचा संदेश मिळाला"
 }

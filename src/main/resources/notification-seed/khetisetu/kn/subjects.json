@@ -4,5 +4,18 @@
   "equipment_booking_status": "{{equipmentName}} ಬುಕಿಂಗ್ ಈಗ {{status}}",
   "job_booking_created_employer": "{{userName}} ಅವರು {{jobTitle}} ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತಾರೆ",
   "job_booking_created_worker": "{{jobTitle}} ಗಾಗಿ ನಿಮ್ಮ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ",
-  "job_booking_status": "{{jobTitle}} ಬುಕಿಂಗ್ ಈಗ {{status}}"
+  "job_booking_status": "{{jobTitle}} ಬುಕಿಂಗ್ ಈಗ {{status}}",
+  "job_created_email": "ನಿಮ್ಮ ಉದ್ಯೋಗ {{title}} ಈಗ ಲೈವ್ ಆಗಿದೆ",
+  "job_updated_email": "{{title}} ನವೀಕರಿಸಲಾಗಿದೆ",
+  "job_application_email_employer": "{{workerName}} {{title}} ಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ್ದಾರೆ",
+  "job_application_email_worker": "{{title}} ಗಾಗಿ ನಿಮ್ಮ ಅರ್ಜಿ ಕಳುಹಿಸಲಾಗಿದೆ",
+  "job_application_status_email": "{{title}} ಗಾಗಿ ನಿಮ್ಮ ಅರ್ಜಿ {{status}} ಆಗಿದೆ",
+  "otp_email": "{{otp}} ನಿಮ್ಮ ಖೇತಿಸೇತು ಕೋಡ್",
+  "review_created_email": "{{userName}} ನಿಮಗೆ ವಿಮರ್ಶೆ ನೀಡಿದ್ದಾರೆ",
+  "review_updated_email": "ನಿಮ್ಮ ವಿಮರ್ಶೆ ನವೀಕರಿಸಲಾಗಿದೆ",
+  "review_deleted_email": "ನಿಮ್ಮ ವಿಮರ್ಶೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "admin_reply_received": "ಬೆಂಬಲ ತಂಡ ನಿಮ್ಮ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದೆ",
+  "support_session_escalated": "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮುಂದಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+  "contact_us_email": "ಸಂಪರ್ಕ ಫಾರ್ಮ್: {{subject}}",
+  "contact_us_submission_email": "{{name}}, ನಿಮ್ಮ ಸಂದೇಶ ನಮಗೆ ತಲುಪಿದೆ"
 }

@@ -1,0 +1,20 @@
+<h2>नवीन अर्ज</h2>
+<p>प्रिय <strong>{{employerName}}</strong>,</p>
+<p><strong>{{workerName}}</strong> यांनी तुमच्या <strong>{{title}}</strong> नोकरीसाठी अर्ज केला आहे.</p>
+<table class="details">
+  <tr><td class="label">नोकरी</td><td class="value">{{title}}</td></tr>
+  <tr><td class="label">कामगार</td><td class="value">{{workerName}}</td></tr>
+  <tr><td class="label">दैनिक वेळ</td><td class="value">{{dailyStartTime}} &ndash; {{dailyEndTime}}</td></tr>
+  <tr><td class="label">गाव</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">पिन कोड</td><td class="value">{{pincode}}</td></tr>
+  <tr><td class="label">वर्णन</td><td class="value">{{description}}</td></tr>
+  <tr><td class="label">स्थिती</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">अर्ज आयडी</td><td class="value">{{applicationId}}</td></tr>
+  <tr><td class="label">नोकरी आयडी</td><td class="value">{{jobId}}</td></tr>
+</table>
+<p>कृपया हा अर्ज स्वीकारा किंवा नाकारा.</p>
+<div class="buttons">
+  <a class="button" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/CONFIRMED/{{apiKey}}/approve">स्वीकारा</a>
+  <a class="button secondary" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/REJECTED/{{apiKey}}/approve">नाकारा</a>
+  <a class="button secondary" href="{{notificationUrl}}">अर्ज पहा</a>
+</div>

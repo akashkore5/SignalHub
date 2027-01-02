@@ -173,6 +173,184 @@
         "jobTitle",
         "status"
       ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_created_email",
+      "channel": "EMAIL",
+      "description": "Sent to the employer when their job posting goes live.",
+      "placeholders": [
+        "category",
+        "description",
+        "employerName",
+        "jobId",
+        "pincode",
+        "title",
+        "village",
+        "wage"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_updated_email",
+      "channel": "EMAIL",
+      "description": "Sent to the employer when their job posting is edited. {{{changes}}} is raw HTML built by the app.",
+      "placeholders": [
+        "changes",
+        "description",
+        "employerName",
+        "jobId",
+        "pincode",
+        "title",
+        "village"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_application_email_employer",
+      "channel": "EMAIL",
+      "description": "Sent to the employer when a worker applies. Has Confirm / Reject buttons backed by a one-time apiKey.",
+      "placeholders": [
+        "apiKey",
+        "applicationId",
+        "dailyEndTime",
+        "dailyStartTime",
+        "description",
+        "employerName",
+        "jobId",
+        "pincode",
+        "status",
+        "title",
+        "village",
+        "workerName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_application_email_worker",
+      "channel": "EMAIL",
+      "description": "Sent to the worker confirming their application was submitted.",
+      "placeholders": [
+        "applicationId",
+        "dailyEndTime",
+        "dailyStartTime",
+        "description",
+        "employerName",
+        "jobId",
+        "pincode",
+        "status",
+        "title",
+        "village",
+        "workerName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "job_application_status_email",
+      "channel": "EMAIL",
+      "description": "Sent to the worker when the employer approves or rejects their application.",
+      "placeholders": [
+        "applicationId",
+        "employerName",
+        "jobId",
+        "pincode",
+        "status",
+        "title",
+        "village",
+        "workerName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "otp_email",
+      "channel": "EMAIL",
+      "description": "One-time sign-in code. The code is shown in the body; there is deliberately no link carrying it.",
+      "placeholders": [
+        "emailMessage",
+        "otp"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "review_created_email",
+      "channel": "EMAIL",
+      "description": "Sent to the employer when someone reviews their job.",
+      "placeholders": [
+        "comment",
+        "employerName",
+        "jobId",
+        "rating",
+        "userName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "review_updated_email",
+      "channel": "EMAIL",
+      "description": "Sent to the reviewer when their own review is edited.",
+      "placeholders": [
+        "comment",
+        "jobId",
+        "rating",
+        "userName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "review_deleted_email",
+      "channel": "EMAIL",
+      "description": "Sent to the reviewer when their own review is removed.",
+      "placeholders": [
+        "jobId",
+        "userName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "admin_reply_received",
+      "channel": "EMAIL",
+      "description": "Sent to the user when a support admin replies in chat.",
+      "placeholders": [
+        "adminName",
+        "message",
+        "sessionId",
+        "userName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "support_session_escalated",
+      "channel": "EMAIL",
+      "description": "Sent to the user, and copied to the support inbox, when a chat is escalated.",
+      "placeholders": [
+        "sessionId",
+        "userName"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "contact_us_email",
+      "channel": "EMAIL",
+      "description": "Sent to the support inbox for a contact-form submission or a new support chat message.",
+      "placeholders": [
+        "email",
+        "message",
+        "name",
+        "subject",
+        "submissionDate"
+      ]
+    },
+    {
+      "kind": "CONTENT",
+      "name": "contact_us_submission_email",
+      "channel": "EMAIL",
+      "description": "Acknowledgement sent to whoever submitted the contact form.",
+      "placeholders": [
+        "message",
+        "name",
+        "subject",
+        "submissionDate"
+      ]
     }
   ]
 }

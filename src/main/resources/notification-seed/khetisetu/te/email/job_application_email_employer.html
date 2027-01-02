@@ -1,0 +1,20 @@
+<h2>కొత్త దరఖాస్తు</h2>
+<p>ప్రియమైన <strong>{{employerName}}</strong>,</p>
+<p><strong>{{workerName}}</strong> మీ <strong>{{title}}</strong> ఉద్యోగానికి దరఖాస్తు చేశారు.</p>
+<table class="details">
+  <tr><td class="label">ఉద్యోగం</td><td class="value">{{title}}</td></tr>
+  <tr><td class="label">కార్మికుడు</td><td class="value">{{workerName}}</td></tr>
+  <tr><td class="label">రోజు సమయం</td><td class="value">{{dailyStartTime}} &ndash; {{dailyEndTime}}</td></tr>
+  <tr><td class="label">గ్రామం</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">పిన్ కోడ్</td><td class="value">{{pincode}}</td></tr>
+  <tr><td class="label">వివరణ</td><td class="value">{{description}}</td></tr>
+  <tr><td class="label">స్థితి</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">దరఖాస్తు ఐడీ</td><td class="value">{{applicationId}}</td></tr>
+  <tr><td class="label">ఉద్యోగ ఐడీ</td><td class="value">{{jobId}}</td></tr>
+</table>
+<p>దయచేసి ఈ దరఖాస్తును ఆమోదించండి లేదా తిరస్కరించండి.</p>
+<div class="buttons">
+  <a class="button" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/CONFIRMED/{{apiKey}}/approve">ఆమోదించండి</a>
+  <a class="button secondary" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/REJECTED/{{apiKey}}/approve">తిరస్కరించండి</a>
+  <a class="button secondary" href="{{notificationUrl}}">దరఖాస్తు చూడండి</a>
+</div>

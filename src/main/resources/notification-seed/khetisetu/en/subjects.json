@@ -4,5 +4,18 @@
   "equipment_booking_status": "{{equipmentName}} booking is {{status}}",
   "job_booking_created_employer": "{{userName}} wants to work on {{jobTitle}}",
   "job_booking_created_worker": "Your request for {{jobTitle}} is sent",
-  "job_booking_status": "{{jobTitle}} booking is {{status}}"
+  "job_booking_status": "{{jobTitle}} booking is {{status}}",
+  "job_created_email": "Your job {{title}} is now live",
+  "job_updated_email": "{{title}} has been updated",
+  "job_application_email_employer": "{{workerName}} applied for {{title}}",
+  "job_application_email_worker": "Your application for {{title}} is sent",
+  "job_application_status_email": "Your application for {{title}} is {{status}}",
+  "otp_email": "{{otp}} is your KhetiSetu code",
+  "review_created_email": "{{userName}} left you a review",
+  "review_updated_email": "Your review has been updated",
+  "review_deleted_email": "Your review has been removed",
+  "admin_reply_received": "Support has replied to your query",
+  "support_session_escalated": "Your query has been escalated",
+  "contact_us_email": "Contact form: {{subject}}",
+  "contact_us_submission_email": "We have your message, {{name}}"
 }

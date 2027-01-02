@@ -1,0 +1,20 @@
+<h2>ಹೊಸ ಅರ್ಜಿ</h2>
+<p>ಆತ್ಮೀಯ <strong>{{employerName}}</strong>,</p>
+<p><strong>{{workerName}}</strong> ನಿಮ್ಮ <strong>{{title}}</strong> ಉದ್ಯೋಗಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ್ದಾರೆ.</p>
+<table class="details">
+  <tr><td class="label">ಉದ್ಯೋಗ</td><td class="value">{{title}}</td></tr>
+  <tr><td class="label">ಕಾರ್ಮಿಕ</td><td class="value">{{workerName}}</td></tr>
+  <tr><td class="label">ದಿನದ ಸಮಯ</td><td class="value">{{dailyStartTime}} &ndash; {{dailyEndTime}}</td></tr>
+  <tr><td class="label">ಗ್ರಾಮ</td><td class="value">{{village}}</td></tr>
+  <tr><td class="label">ಪಿನ್ ಕೋಡ್</td><td class="value">{{pincode}}</td></tr>
+  <tr><td class="label">ವಿವರಣೆ</td><td class="value">{{description}}</td></tr>
+  <tr><td class="label">ಸ್ಥಿತಿ</td><td class="value">{{status}}</td></tr>
+  <tr><td class="label">ಅರ್ಜಿ ಐಡಿ</td><td class="value">{{applicationId}}</td></tr>
+  <tr><td class="label">ಉದ್ಯೋಗ ಐಡಿ</td><td class="value">{{jobId}}</td></tr>
+</table>
+<p>ದಯವಿಟ್ಟು ಈ ಅರ್ಜಿಯನ್ನು ಸ್ವೀಕರಿಸಿ ಅಥವಾ ತಿರಸ್ಕರಿಸಿ.</p>
+<div class="buttons">
+  <a class="button" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/CONFIRMED/{{apiKey}}/approve">ಸ್ವೀಕರಿಸಿ</a>
+  <a class="button secondary" href="{{siteUrl}}/api/workers/applications/{{applicationId}}/REJECTED/{{apiKey}}/approve">ತಿರಸ್ಕರಿಸಿ</a>
+  <a class="button secondary" href="{{notificationUrl}}">ಅರ್ಜಿ ನೋಡಿ</a>
+</div>
